@@ -1,0 +1,19 @@
+{
+  "name": "طارق عيد — المستشار القانوني",
+  "short_name": "طارق عيد",
+  "description": "منظومة إدارة مكتب المحاماة المتكاملة — قضايا، جلسات، موكلين، طعون، وحسابات",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
