@@ -29,11 +29,13 @@
               700: '#242731'
             },
             gold: {
+              100: '#FEF3C7',
               200: '#FCE8B2',
               300: '#F4D078',
               400: '#E2B354',
               500: '#C59234',
-              600: '#9B6F1E'
+              600: '#9B6F1E',
+              700: '#785312'
             }
           }
         }
@@ -142,6 +144,15 @@
 
     html:not(.dark) body { background-color: #F5F2EB; color: #111827; }
     html:not(.dark) .gold-tile { background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%); color: #111827; border-color: rgba(197, 146, 52, 0.55); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    html:not(.dark) .text-white { color: #111827 !important; }
+    html:not(.dark) .text-slate-100, html:not(.dark) .text-slate-200 { color: #1F2937 !important; }
+    html:not(.dark) .text-slate-300, html:not(.dark) .text-slate-400 { color: #4B5563 !important; }
+    html:not(.dark) .text-gold-200, html:not(.dark) .text-gold-300, html:not(.dark) .text-gold-100 { color: #8A5E14 !important; }
+    html:not(.dark) .bg-obsidian-950, html:not(.dark) .bg-obsidian-950\/90, html:not(.dark) .bg-obsidian-950\/70, html:not(.dark) .bg-obsidian-900, html:not(.dark) .bg-obsidian-900\/95, html:not(.dark) .bg-obsidian-900\/70, html:not(.dark) .bg-obsidian-850, html:not(.dark) .bg-obsidian-800 { background-color: #FFFFFF !important; color: #111827 !important; }
+    html:not(.dark) .hex-dock-btn { background: linear-gradient(180deg, #FFFFFF 0%, #F3EFE6 100%); color: #8A5E14; }
+    html:not(.dark) .hex-dock-btn.active { color: #090A0D !important; }
+    html:not(.dark) .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(17, 24, 39, 0.1) !important; }
+    html:not(.dark) .border-white\/10, html:not(.dark) .border-white\/15 { border-color: rgba(17, 24, 39, 0.12) !important; }
 
     @media print {
       .no-print { display: none !important; }
@@ -159,6 +170,39 @@
     body.font-large { font-size: 17px !important; }
     body.font-xlarge { font-size: 19px !important; }
     body.no-anim *, body.no-anim .tile-icon, body.no-anim .gold-tile { transition: none !important; animation: none !important; }
+
+  
+    /* === EXCLUSIVE PULSING CASE BEACON & FLOATING TOAST === */
+    @keyframes beaconGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75), 0 0 12px rgba(239, 68, 68, 0.45);
+        border-color: rgba(251, 191, 36, 0.95);
+        background: rgba(245, 158, 11, 0.22);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(245, 158, 11, 0), 0 0 22px rgba(245, 158, 11, 0.85);
+        border-color: rgba(248, 113, 113, 0.95);
+        background: rgba(220, 38, 38, 0.28);
+        transform: scale(1.06);
+      }
+    }
+    .beacon-active {
+      animation: beaconGlow 1.9s ease-in-out infinite;
+    }
+    .beacon-toast-box {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .beacon-toast-hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    .beacon-toast-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
 
   </style>
 </head>
@@ -195,13 +239,12 @@
     </div>
   </div>
 
-  <div id="loginScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex items-center justify-center p-4 overflow-y-auto no-print">
-    <div class="w-full max-w-md gold-tile rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
-      <div class="text-center space-y-2">
-        <div class="w-16 h-16 rounded-2xl bg-gold-500/15 border border-gold-400/55 flex items-center justify-center mx-auto">
-          <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="url(#goldMetal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18M5 14l3-7 3 7H5zm8 0l3-7 3 7h-6zM4 21h16"/>
-          </svg>
+  <div id="loginScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex items-center justify-center p-4 overflow-y-auto no-print" style="background: radial-gradient(circle at top, rgba(212,175,55,0.18), rgba(6,6,8,0.98) 62%), #060608;">
+    <div class="w-full max-w-md gold-tile rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl backdrop-blur-xl border-2 border-gold-400/50">
+      <div class="text-center space-y-2.5">
+        <div class="relative w-24 h-24 mx-auto">
+          <img src="data:image/jpeg;base64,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" alt="المستشار طارق عيد" class="w-24 h-24 rounded-full object-cover border-2 border-gold-400 shadow-[0_0_25px_rgba(212,175,55,0.45)]" />
+          <div class="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-obsidian-950 border border-gold-400 flex items-center justify-center shadow-lg text-sm">⚖️</div>
         </div>
         <h2 class="text-xl font-extrabold text-gold-300">طارق عيد — إدارة المكتب القانوني</h2>
         <p class="text-xs text-slate-300">سجّل الدخول بحساب مدير المكتب أو حساب المحامي</p>
@@ -227,6 +270,19 @@
   </div>
 
   <!-- MAIN APPLICATION SHELL -->
+  
+  <!-- FLOATING PROFESSIONAL CASE COUNTDOWN NOTIFICATION -->
+  <div id="urgentBeaconToast" class="beacon-toast-box beacon-toast-hidden fixed top-16 inset-x-3 sm:left-auto sm:right-5 sm:max-w-sm z-[55] rounded-2xl p-3 bg-obsidian-900/95 backdrop-blur-xl border border-gold-400/75 shadow-[0_10px_30px_rgba(0,0,0,0.75)] flex items-center justify-between gap-2.5 cursor-pointer no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-rose-600 text-black font-black flex items-center justify-center shrink-0 shadow-lg text-base">⏳</div>
+      <div class="min-w-0">
+        <div id="urgentBeaconToastTitle" class="text-xs font-extrabold text-gold-300 truncate">تنبيه جلسات قريبة</div>
+        <div id="urgentBeaconToastSub" class="text-[11px] text-slate-200 truncate">اضغط لعرض خطة التحضير والمواعيد</div>
+      </div>
+    </div>
+    <button id="closeBeaconToastBtn" type="button" class="px-2 py-1 rounded-lg bg-white/10 text-slate-300 text-xs font-bold shrink-0">✕</button>
+  </div>
+
   <div id="appShell" class="hidden w-full max-w-5xl mx-auto flex-1 flex flex-col pb-28">
 
     <!-- HERO HEADER -->
@@ -244,12 +300,18 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <!-- EXCLUSIVE PULSING URGENT CASES BEACON -->
+          <button id="urgentCasesBeaconBtn" type="button" class="relative p-1.5 rounded-xl bg-amber-500/20 border border-gold-400/70 text-gold-200 transition beacon-active" title="تنبيه القضايا القريبة خلال 3 أيام">
+            <span class="block text-sm leading-none">⚖️</span>
+            <span id="urgentCasesBeaconBadge" class="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-black flex items-center justify-center shadow">0</span>
+          </button>
+
           <div class="relative">
             <button id="notifToggleBtn" type="button" class="relative p-1.5 rounded-xl bg-obsidian-900 border border-gold-400/35 text-gold-300 hover:bg-gold-500/20 transition" title="التنبيهات والمواعيد">
-              <i data-lucide="bell" class="w-4 h-4 fill-gold-400/25"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               <span id="notifBadge" class="absolute -top-1 -left-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
             </button>
-            <div id="notifPopover" class="hidden fixed inset-x-3 top-28 sm:absolute sm:inset-x-auto sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-80 bg-obsidian-900 rounded-2xl border border-gold-400/50 shadow-2xl z-50 overflow-hidden">
+            <div id="notifPopover" class="hidden fixed inset-x-3 top-14 sm:absolute sm:inset-x-auto sm:right-0 sm:left-auto sm:top-full sm:mt-2 sm:w-80 bg-obsidian-900 rounded-2xl border border-gold-400/50 shadow-2xl z-50 overflow-hidden">
               <div class="px-4 py-3 bg-obsidian-800 text-gold-300 flex items-center justify-between text-xs font-bold border-b border-gold-400/25">
                 <span>التنبيهات والمواعيد العاجلة</span>
                 <span class="text-white">مباشر</span>
@@ -259,11 +321,11 @@
           </div>
 
           <button id="headerTeamBtn" type="button" data-view="team" class="admin-only p-1.5 rounded-xl bg-obsidian-900 border border-gold-400/35 text-gold-300 hover:bg-gold-500/20 transition" title="إدارة المحامين وسجل النشاط">
-            <i data-lucide="user-cog" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </button>
 
           <button id="headerSettingsBtn" type="button" data-view="settings" class="admin-only p-1.5 rounded-xl bg-obsidian-900 border border-gold-400/35 text-gold-300 hover:bg-gold-500/20 hover:rotate-45 transition duration-300" title="الإعدادات وقاعدة البيانات">
-            <i data-lucide="settings" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
 
           <button id="quickAddCaseBtn" type="button" class="btn-gold flex items-center gap-1 text-xs px-3 py-1.5 rounded-xl">
@@ -306,7 +368,7 @@
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 px-3 sm:px-5 pt-4 space-y-5 min-w-0">
+    <main class="flex-1 px-3 sm:px-5 pt-4 space-y-5 min-w-0 no-print">
 
       <!-- VIEW 1: DASHBOARD -->
       <section id="view-dashboard" class="view-section active space-y-5">
@@ -416,7 +478,8 @@
                 </div>
               </div>
 
-              <div class="overflow-x-auto custom-scroll">
+              <div id="dashboardRollMobile" class="sm:hidden space-y-2.5 p-2.5"></div>
+              <div class="hidden sm:block overflow-x-auto custom-scroll">
                 <table class="w-full text-xs sm:text-sm text-right">
                   <thead class="bg-obsidian-950/70 text-gold-300 text-xs border-b border-white/10">
                     <tr>
@@ -431,6 +494,38 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- 3-DAY UPCOMING SESSIONS & PREPARATION REMINDER -->
+        <div id="threeDayReminderBox" class="hidden rounded-2xl p-4 bg-gradient-to-l from-amber-500/15 via-obsidian-900 to-obsidian-900 border-2 border-gold-400/60 shadow-xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-black text-xs font-extrabold">⏰ خلال 3 أيام</span>
+              <h3 class="font-extrabold text-sm sm:text-base text-gold-300">جلسات قادمة قريباً وما يجب تجهيزه قبلها</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="shareRollWaBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold hover:bg-emerald-500/30">مشاركة رول الغد واتساب</button>
+              <button id="enablePushNotifBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-200 text-[11px] font-bold hover:bg-gold-500/30">🔔 تفعيل تنبيهات الهاتف</button>
+            </div>
+          </div>
+          <div id="threeDayReminderList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- DAILY OFFICE TASKS (TO-DO) -->
+        <div id="officeTasksBox" class="gold-tile rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-extrabold text-sm text-gold-300">📋 المهام اليومية للمكتب والفريق</h3>
+            <span id="tasksCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-200 font-bold">0 مهام</span>
+          </div>
+          <form id="addTaskForm" class="admin-only grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input id="taskTitle" type="text" required placeholder="المهمة (مثلاً: استخراج شهادة من الجدول)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+            <select id="taskAssignee" class="px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white"></select>
+            <div class="flex gap-1.5">
+              <input id="taskDue" type="date" class="flex-1 px-2 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <button type="submit" class="btn-gold px-3 py-2 rounded-xl text-xs shrink-0">إسناد</button>
+            </div>
+          </form>
+          <div id="officeTasksList" class="space-y-2"></div>
         </div>
 
         <!-- BOTTOM DUAL CARDS: QUOTE + OFFICE STATISTICS -->
@@ -655,6 +750,38 @@
             </table>
           </div>
         </div>
+      
+        <!-- COURT FEES (7.5%) & INHERITANCE CALCULATORS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="gold-tile rounded-2xl p-5 space-y-3">
+            <h3 class="font-extrabold text-base text-gold-300">⚖️ حاسبة الرسوم القضائية النسبية (7.5%)</h3>
+            <p class="text-xs text-slate-300">احسب الرسوم التقديرية للدعاوى والمطالبات المالية أمام الموكل فوراً.</p>
+            <input id="feeClaimAmount" type="number" min="0" placeholder="أدخل قيمة المطالبة المالية بالجنيه" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+            <div id="feeCalcResult" class="p-3.5 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs space-y-1.5 text-slate-200">
+              <div>أدخل مبلغ المطالبة لحساب الرسوم النسبية (5%) + صندوق الخدمات (2.5%).</div>
+            </div>
+          </div>
+
+          <div class="gold-tile rounded-2xl p-5 space-y-3">
+            <h3 class="font-extrabold text-base text-gold-300">🧮 حاسبة المواريث الشرعية التقديرية</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <input id="inhTotal" type="number" min="0" placeholder="قيمة التركة (ج.م)" class="col-span-2 sm:col-span-3 px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <select id="inhSpouse" class="px-2.5 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white">
+                <option value="none">بدون زوج/زوجة</option>
+                <option value="wife">زوجة</option>
+                <option value="husband">زوج</option>
+              </select>
+              <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-obsidian-950 border border-gold-400/25"><input id="inhFather" type="checkbox" /><span>الأب حي</span></label>
+              <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-obsidian-950 border border-gold-400/25"><input id="inhMother" type="checkbox" /><span>الأم حية</span></label>
+              <input id="inhSons" type="number" min="0" value="0" placeholder="عدد الأبناء" class="px-2.5 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <input id="inhDaughters" type="number" min="0" value="0" placeholder="عدد البنات" class="px-2.5 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <button id="calcInhBtn" type="button" class="btn-gold py-2 px-3 rounded-xl text-xs">احسب الأنصبة</button>
+            </div>
+            <div id="inhCalcResult" class="p-3 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs space-y-1 text-slate-200">
+              أدخل قيمة التركة والورثة ثم اضغط «احسب الأنصبة».
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 5: CLIENTS -->
@@ -669,6 +796,29 @@
           </button>
         </div>
         <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      
+        <!-- POWER OF ATTORNEY VAULT (خزنة التوكيلات الرسمية) -->
+        <div class="gold-tile rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-gold-300">📜 خزنة التوكيلات الرسمية</h3>
+              <p class="text-xs text-slate-300">حفظ أرقام التوكيلات ومكاتب التوثيق والبحث السريع عنها من المحكمة.</p>
+            </div>
+            <input id="poaSearchInput" type="search" placeholder="ابحث برقم التوكيل أو الاسم..." class="px-3 py-1.5 text-xs rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+          </div>
+          <form id="poaForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+            <input id="poaClient" type="text" required placeholder="اسم الموكل" class="px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+            <input id="poaNumber" type="text" required placeholder="رقم التوكيل وحرفه (مثلاً 4520 أ)" class="px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+            <select id="poaType" class="px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white">
+              <option value="توكيل رسمي عام قضايا">توكيل رسمي عام قضايا</option>
+              <option value="توكيل خاص">توكيل خاص</option>
+              <option value="توكيل عام شامل">توكيل عام شامل</option>
+            </select>
+            <input id="poaOffice" type="text" required placeholder="مكتب الشهر العقاري" class="px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+            <button type="submit" class="btn-gold py-2 px-4 rounded-xl text-xs">حفظ التوكيل</button>
+          </form>
+          <div id="poaList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
       </section>
 
       <!-- VIEW 6: BAILIFFS -->
@@ -726,7 +876,7 @@
                 <option value="income">دفعة أتعاب (قبض)</option>
                 <option value="expense">مصروف دعوى / مكتب (صرف)</option>
               </select>
-              <input id="finTitle" type="text" required placeholder="البيان (دفعة أتعاب / رسوم استئناف)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gold-400/35 bg-obsidian-950 text-white placeholder-slate-400" />
+              <input id="finTitle" type="text" list="smartFinanceList" required placeholder="البيان (دفعة أتعاب / رسوم استئناف)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gold-400/35 bg-obsidian-950 text-white placeholder-slate-400" />
               <input id="finClient" type="text" required placeholder="اسم الموكل أو القضية" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gold-400/35 bg-obsidian-950 text-white placeholder-slate-400" />
               <div class="grid grid-cols-2 gap-2.5">
                 <input id="finAmount" type="number" min="1" required placeholder="المبلغ (ج.م)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gold-400/35 bg-obsidian-950 text-white placeholder-slate-400" />
@@ -1012,7 +1162,7 @@
   </nav>
 
   <!-- MODAL: ADD CASE (SUPPORTS ASSIGNING ONE OR MULTIPLE LAWYERS) -->
-  <div id="addCaseModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <div id="addCaseModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="gold-tile rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
       <div class="p-4 bg-obsidian-950 text-gold-300 flex items-center justify-between border-b border-gold-400/30">
         <h3 class="font-extrabold text-base">إضافة قضية جديدة</h3>
@@ -1026,21 +1176,14 @@
           </div>
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-200">نوع القضية</label>
-            <select id="cType" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white">
-              <option value="مدني">مدني</option>
-              <option value="تجاري">تجاري</option>
-              <option value="جنايات">جنايات</option>
-              <option value="جنح">جنح</option>
-              <option value="أسرة">أسرة</option>
-              <option value="مجلس دولة">مجلس دولة</option>
-              <option value="عمال">عمال</option>
-            </select>
+            <input id="cType" list="smartCaseTypesList" required placeholder="اختر أو اكتب نوعاً جديداً ليُحفظ تلقائياً" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
+            <datalist id="smartCaseTypesList"></datalist>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-200">المحكمة والدائرة</label>
-            <input id="cCourt" type="text" required placeholder="محكمة جنوب القاهرة" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
+            <input id="cCourt" type="text" list="smartCourtsList" required placeholder="محكمة جنوب القاهرة" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1 text-slate-200">درجة التقاضي</label>
@@ -1082,8 +1225,16 @@
         </div>
         <div>
           <label class="block text-xs font-bold mb-1 text-slate-200">موضوع الدعوى</label>
-          <input id="cSubject" type="text" required placeholder="دعوى صحة ونفاذ / تعويض مدني" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
+          <input id="cSubject" type="text" list="smartSubjectsList" required placeholder="دعوى صحة ونفاذ / تعويض مدني" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
         </div>
+        <div>
+          <label class="block text-xs font-bold mb-1 text-gold-300">المطلوب تجهيزه قبل الجلسة (للتذكير قبلها بـ 3 أيام)</label>
+          <input id="cPrepNotes" type="text" list="smartPrepList" placeholder="مثلاً: تجهيز مذكرة دفاع + أصل التوكيل + حافظة مستندات" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
+        </div>
+        <datalist id="smartCourtsList"></datalist>
+        <datalist id="smartSubjectsList"></datalist>
+        <datalist id="smartFinanceList"></datalist>
+        <datalist id="smartPrepList"></datalist>
         <div class="flex justify-end gap-2 pt-2">
           <button id="cancelAddCaseBtn" type="button" class="px-4 py-2 rounded-xl bg-obsidian-800 text-slate-200 text-xs font-bold">إلغاء</button>
           <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs">حفظ القضية</button>
@@ -1093,7 +1244,7 @@
   </div>
 
   <!-- MODAL: CASE DETAIL -->
-  <div id="caseDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <div id="caseDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="gold-tile rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
       <div class="p-4 bg-obsidian-950 text-white flex items-center justify-between gap-2 border-b border-gold-400/30">
         <div class="min-w-0">
@@ -1107,7 +1258,7 @@
   </div>
 
   <!-- MODAL: EDIT LAWYER PERMISSIONS (MANAGER ONLY) -->
-  <div id="editLawyerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <div id="editLawyerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="gold-tile rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
       <div class="p-4 bg-obsidian-950 text-gold-300 flex items-center justify-between border-b border-gold-400/30">
         <h3 id="editLawyerTitle" class="font-extrabold text-base">تعديل صلاحيات وحساب المحامي</h3>
@@ -1118,7 +1269,7 @@
   </div>
 
   <!-- MODAL: ADD CLIENT -->
-  <div id="addClientModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <div id="addClientModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="gold-tile rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
       <div class="p-4 bg-obsidian-950 text-gold-300 flex items-center justify-between border-b border-gold-400/30">
         <h3 class="font-extrabold text-base">إضافة موكل وتوكيل رسمي</h3>
@@ -1140,6 +1291,17 @@
           <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs">حفظ الموكل</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX PREVIEW -->
+  <div id="imgLightboxModal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="relative max-w-3xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between text-white">
+        <span id="imgLightboxTitle" class="text-sm font-bold text-gold-300 truncate">معاينة المستند</span>
+        <button id="closeImgLightbox" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">إغلاق ✕</button>
+      </div>
+      <img id="imgLightboxEl" src="" alt="معاينة المستند" class="max-h-[80vh] max-w-full rounded-2xl border border-gold-400/50 shadow-2xl object-contain bg-black" />
     </div>
   </div>
 
@@ -1258,6 +1420,19 @@
         { id: 't4', type: 'expense', title: 'أمانة خبير ورسوم قيد', client: 'قضية 1286 لسنة 2026', amount: 3500, date: '2026-11-22' },
         { id: 't5', type: 'expense', title: 'دمغات محاماة وإعلانات', client: 'مصروفات المكتب', amount: 1850, date: '2026-12-02' }
       ],
+      smartLists: {
+        courts: ['محكمة جنوب القاهرة الابتدائية', 'محكمة شمال القاهرة الابتدائية', 'محكمة الجيزة الابتدائية', 'محكمة المنصورة الابتدائية', 'محكمة استئناف القاهرة', 'محكمة استئناف المنصورة', 'محكمة الأسرة', 'المحكمة الاقتصادية', 'مجلس الدولة — القضاء الإداري', 'محكمة النقض'],
+        caseTypes: ['مدني كلي', 'مدني جزئي', 'جنح', 'جنايات', 'أحوال شخصية (أسرة)', 'تجاري واقتصادي', 'عمالي', 'إداري ومجلس دولة', 'تنفيذ أحكام'],
+        subjects: ['دعوى صحة ونفاذ', 'تعويض مدني', 'نفقة زوجية وصغار', 'خلع', 'إيصال أمانة', 'فسخ عقد', 'طرد للغصب', 'نزاع تجاري'],
+        financeItems: ['مقدم أتعاب', 'دفعة أتعاب تحت الحساب', 'باقي أتعاب', 'رسوم قيد دعوى', 'إعلان محضرين', 'أمانة خبير', 'استخراج صور رسمية', 'انتقالات ومصروفات إدارية'],
+        prepNotes: ['تجهيز مذكرة دفاع + حافظة مستندات', 'إحضار أصل التوكيل وبطاقة الموكل', 'متابعة إعلان الخصم بالمحضرين', 'حضور مع الشهود', 'تقديم تقرير الخبير والتعقيب عليه', 'استلام صورة رسمية من الحكم']
+      },
+      tasks: [
+        { id: 't1', title: 'مراجعة حافظة مستندات الدعوى 1287 قبل الجلسة', assigneeId: 'u_admin', dueDate: '2026-12-08', done: false }
+      ],
+      poas: [
+        { id: 'p1', client: 'شركة النيل للتطوير', number: '4520 أ لسنة 2026', type: 'توكيل رسمي عام قضايا', office: 'مكتب توثيق المنصورة النموذجي', date: '2026-02-15' }
+      ],
       appSettings: {
         theme: 'obsidian-gold',
         fontScale: 'normal',
@@ -1293,6 +1468,9 @@
               parsed.appSettings = JSON.parse(JSON.stringify(DEFAULT_STATE.appSettings));
             }
             if (!Array.isArray(parsed.appSettings.customLinks)) parsed.appSettings.customLinks = [];
+            if (!parsed.smartLists || typeof parsed.smartLists !== 'object') parsed.smartLists = JSON.parse(JSON.stringify(DEFAULT_STATE.smartLists));
+            if (!Array.isArray(parsed.tasks)) parsed.tasks = [];
+            if (!Array.isArray(parsed.poas)) parsed.poas = [];
             return parsed;
           }
         }
@@ -1316,7 +1494,7 @@
     function addAuditLog(action, details) {
       if (!state.auditLogs) state.auditLogs = [];
       const now = new Date();
-      const time = `${now.toISOString().slice(0, 10)} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+      const time = `${getLocalIsoDate(now)} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
       state.auditLogs.unshift({
         time,
         actor: currentUser ? currentUser.name : 'النظام',
@@ -1367,7 +1545,18 @@
                 isRemoteSync = true;
                 state = incoming;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                refreshAllActiveViews();
+                if (currentUser) {
+                  const updatedMe = state.users.find(u => u.id === currentUser.id);
+                  if (!updatedMe || updatedMe.active === false) {
+                    showToast('تم إيقاف هذا الحساب من قِبل مدير المكتب', 'error');
+                    showLoginScreen();
+                  } else {
+                    currentUser = updatedMe;
+                    applyRolePermissions();
+                  }
+                } else {
+                  refreshAllActiveViews();
+                }
                 isRemoteSync = false;
               }
             } catch (e) {}
@@ -1423,6 +1612,153 @@
     }
 
     
+    
+    function addSmartOption(listKey, val) {
+      const v = (val || '').trim();
+      if (!v) return;
+      if (!state.smartLists) state.smartLists = JSON.parse(JSON.stringify(DEFAULT_STATE.smartLists));
+      if (!Array.isArray(state.smartLists[listKey])) state.smartLists[listKey] = [];
+      if (!state.smartLists[listKey].includes(v)) {
+        state.smartLists[listKey].unshift(v);
+        renderSmartDatalists();
+      }
+    }
+
+    function renderSmartDatalists() {
+      const sl = state.smartLists || DEFAULT_STATE.smartLists;
+      const map = {
+        smartCourtsList: sl.courts || [],
+        smartCaseTypesList: sl.caseTypes || [],
+        smartSubjectsList: sl.subjects || [],
+        smartFinanceList: sl.financeItems || [],
+        smartPrepList: sl.prepNotes || []
+      };
+      Object.entries(map).forEach(([id, arr]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = arr.map(item => `<option value="${escapeHtml(item)}"></option>`).join('');
+      });
+      const typeFilter = document.getElementById('caseTypeFilter');
+      if (typeFilter) {
+        const curVal = typeFilter.value || 'all';
+        const allTypes = Array.from(new Set([...(sl.caseTypes || []), ...state.cases.map(c => c.type).filter(Boolean)]));
+        typeFilter.innerHTML = '<option value="all">كل الأنواع</option>' +
+          allTypes.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (allTypes.includes(curVal)) typeFilter.value = curVal;
+      }
+    }
+
+    function renderProWidgets() {
+      renderSmartDatalists();
+
+      // 1. 3-Day Upcoming Sessions & Prep Reminders
+      const visibleCases = getVisibleCases();
+      const soonCases = visibleCases
+        .map(c => ({ ...c, remDays: daysUntil(c.nextSession) }))
+        .filter(c => c.remDays >= 0 && c.remDays <= 3)
+        .sort((a, b) => a.remDays - b.remDays);
+
+      const remBox = document.getElementById('threeDayReminderBox');
+      const remList = document.getElementById('threeDayReminderList');
+      const beaconBtn = document.getElementById('urgentCasesBeaconBtn');
+      const beaconBadge = document.getElementById('urgentCasesBeaconBadge');
+      const toastTitle = document.getElementById('urgentBeaconToastTitle');
+      const toastSub = document.getElementById('urgentBeaconToastSub');
+      if (beaconBtn && beaconBadge) {
+        beaconBtn.classList.remove('hidden');
+        const toastEl = document.getElementById('urgentBeaconToast');
+        if (soonCases.length) {
+          beaconBtn.classList.add('beacon-active');
+          beaconBadge.textContent = soonCases.length;
+          beaconBadge.className = 'absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-black flex items-center justify-center shadow';
+          const nearest = soonCases[0];
+          const nearestLabel = nearest.remDays === 0 ? 'اليوم!' : (nearest.remDays === 1 ? 'غداً (بعد يوم واحد)' : `بعد ${nearest.remDays} أيام`);
+          if (toastTitle) toastTitle.textContent = `تنبيه عاجل: لديك (${soonCases.length}) ${soonCases.length === 1 ? 'قضية قريبة' : 'قضايا قريبة'} — أقربها ${nearestLabel}`;
+          if (toastSub) toastSub.textContent = `دعوى ${nearest.number} (${nearest.client}) • اضغط لعرض خطة التحضير`;
+          if (toastEl) toastEl.style.background = 'linear-gradient(135deg, rgba(120,53,15,0.96), rgba(127,29,29,0.94))';
+          window.__hasUrgentSoonCases = true;
+        } else {
+          beaconBtn.classList.remove('beacon-active');
+          beaconBadge.textContent = '0';
+          beaconBadge.className = 'absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-black flex items-center justify-center shadow';
+          if (toastTitle) toastTitle.textContent = 'لا توجد لديك قضايا عاجلة خلال 3 أيام';
+          if (toastSub) toastSub.textContent = 'جدولك هادئ حالياً — يمكنك متابعة كل قضاياك من القائمة الرئيسية';
+          if (toastEl) toastEl.style.background = 'linear-gradient(135deg, rgba(6,78,59,0.96), rgba(15,23,42,0.95))';
+          window.__hasUrgentSoonCases = false;
+        }
+      }
+      if (remBox && remList) {
+        if (soonCases.length) {
+          remBox.classList.remove('hidden');
+          remList.innerHTML = soonCases.map(c => {
+            const badge = c.remDays === 0 ? 'اليوم!' : (c.remDays === 1 ? 'غداً' : `بعد ${c.remDays} أيام`);
+            const badgeCls = c.remDays <= 1 ? 'bg-rose-600 text-white' : 'bg-amber-500 text-black';
+            const prep = c.prepNotes ? escapeHtml(c.prepNotes) : 'لم يُحدد بعد — اضغط «التفاصيل والتحضير» لكتابة المطلوب تجهيزه قبل الجلسة';
+            const waMsg = encodeURIComponent(`تحية طيبة أستاذ/ ${c.client}، تذكير من مكتب المستشار القانوني طارق عيد بأن الدعوى ${c.number} أمام ${c.court} محددة لها جلسة بتاريخ ${c.nextSession}.`);
+            return `
+              <div class="p-3 rounded-xl bg-obsidian-950/90 border border-gold-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${badgeCls}">${badge}</span>
+                    <span class="font-extrabold text-xs sm:text-sm text-white">${escapeHtml(c.number)} — ${escapeHtml(c.client)}</span>
+                    <span class="text-[11px] text-gold-300">(${escapeHtml(c.court)} | ${escapeHtml(c.nextSession)})</span>
+                  </div>
+                  <div class="text-xs text-amber-200"><span class="font-bold text-slate-300">المطلوب قبل الجلسة:</span> ${prep}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">واتساب الموكل</a>
+                  <button type="button" data-open-case="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-gold-500/20 border border-gold-400/40 text-gold-200 text-[11px] font-bold">التفاصيل والتحضير</button>
+                </div>
+              </div>`;
+          }).join('');
+        } else {
+          remBox.classList.add('hidden');
+        }
+      }
+
+      // 2. Daily Office Tasks (To-Do)
+      const tasks = Array.isArray(state.tasks) ? state.tasks : [];
+      const visTasks = isAdmin() ? tasks : tasks.filter(t => t.assigneeId === currentUser?.id);
+      const tList = document.getElementById('officeTasksList');
+      const tBadge = document.getElementById('tasksCountBadge');
+      const tSel = document.getElementById('taskAssignee');
+      if (tSel) {
+        tSel.innerHTML = state.users.filter(u => u.active !== false).map(u => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('');
+      }
+      if (tBadge) tBadge.textContent = `${visTasks.filter(t => !t.done).length} قيد التنفيذ`;
+      if (tList) {
+        tList.innerHTML = visTasks.length ? visTasks.map(t => {
+          const uName = state.users.find(u => u.id === t.assigneeId)?.name || 'المكتب';
+          return `
+            <div class="p-2.5 rounded-xl bg-obsidian-950 border ${t.done ? 'border-emerald-500/30 opacity-70' : 'border-gold-400/30'} flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold ${t.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(t.title)}</div>
+                <div class="text-[11px] text-slate-400">المسؤول: <span class="text-gold-300">${escapeHtml(uName)}</span> ${t.dueDate ? '| الموعد: ' + escapeHtml(t.dueDate) : ''}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-toggle-task="${t.id}" class="px-2.5 py-1 rounded-lg ${t.done ? 'bg-slate-700 text-slate-200' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'} font-bold">${t.done ? 'تم ✓' : 'إنهاء'}</button>
+                ${isAdmin() ? `<button type="button" data-del-task="${t.id}" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold">✕</button>` : ''}
+              </div>
+            </div>`;
+        }).join('') : '<div class="text-xs text-slate-400">لا توجد مهام مسندة حالياً.</div>';
+      }
+
+      // 3. POA Vault
+      const poaList = document.getElementById('poaList');
+      const poaQ = (document.getElementById('poaSearchInput')?.value || '').trim().toLowerCase();
+      if (poaList) {
+        const poas = (state.poas || []).filter(p => !poaQ || p.client.toLowerCase().includes(poaQ) || p.number.toLowerCase().includes(poaQ) || p.office.toLowerCase().includes(poaQ));
+        poaList.innerHTML = poas.length ? poas.map(p => `
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-gold-400/30 flex items-start justify-between gap-2 text-xs">
+            <div class="space-y-0.5">
+              <div class="font-extrabold text-gold-300">${escapeHtml(p.client)} — رقم ${escapeHtml(p.number)}</div>
+              <div class="text-slate-300">${escapeHtml(p.type)} | ${escapeHtml(p.office)}</div>
+            </div>
+            ${isAdmin() ? `<button type="button" data-del-poa="${p.id}" class="text-rose-400 font-bold px-1.5">✕</button>` : ''}
+          </div>
+        `).join('') : '<div class="text-xs text-slate-400">لا توجد توكيلات مطابقة.</div>';
+      }
+    }
+
     function applyAppCustomization() {
       const cfg = state.appSettings || DEFAULT_STATE.appSettings;
       document.body.classList.remove('theme-royal-navy', 'theme-emerald-gold', 'theme-slate-dark', 'font-large', 'font-xlarge', 'no-anim');
@@ -1453,10 +1789,11 @@
       const repAllowed = isAdmin() || currentUser?.perms?.reports !== false;
       const editAllowed = isAdmin() || currentUser?.perms?.editCases !== false;
 
-      document.querySelectorAll('[data-view="ai"]').forEach(el => el.classList.toggle('hidden', !aiAllowed));
-      document.querySelectorAll('[data-view="templates"]').forEach(el => el.classList.toggle('hidden', !docsAllowed));
+      document.querySelectorAll('[data-view="templates"]').forEach(el => el.classList.toggle('hidden', !(aiAllowed || docsAllowed)));
       document.querySelectorAll('[data-view="reports"]').forEach(el => el.classList.toggle('hidden', !repAllowed));
-      document.querySelectorAll('[data-view="deadlines"]').forEach(el => el.classList.toggle('hidden', cfg.showAlerts === false));
+      document.querySelectorAll('[data-view="calculator"]').forEach(el => el.classList.toggle('hidden', cfg.showAlerts === false));
+      const aiPanel = document.getElementById('aiForm')?.closest('.gold-tile');
+      if (aiPanel) aiPanel.classList.toggle('hidden', !aiAllowed);
       const qAddBtn = document.getElementById('quickAddCaseBtn');
       const oAddBtn = document.getElementById('openAddCaseBtn2');
       if (qAddBtn) qAddBtn.classList.toggle('hidden', !editAllowed);
@@ -1562,6 +1899,7 @@
       applyRolePermissions();
       switchView('dashboard');
       showToast(`مرحباً ${user.name}`);
+      setTimeout(() => { if (typeof window.__showLoginBalloon === 'function') window.__showLoginBalloon(true); }, 650);
     }
 
     function showToast(message, type = 'success') {
@@ -1582,7 +1920,15 @@
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    function getLocalIsoDate(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function daysUntil(dateStr) {
+      if (!dateStr) return 9999;
       const target = new Date(dateStr + 'T00:00:00');
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -1605,6 +1951,8 @@
 
     function switchView(viewId) {
       if (viewId === 'finance' && !hasPerm('finance')) { showToast('ليس لديك صلاحية الاطلاع على الحسابات المالية', 'error'); return; }
+      if (viewId === 'reports' && !isAdmin() && currentUser?.perms?.reports === false) { showToast('ليس لديك صلاحية الاطلاع على التقارير', 'error'); return; }
+      if (viewId === 'templates' && !isAdmin() && currentUser?.perms?.docs === false && currentUser?.perms?.ai === false) { showToast('ليس لديك صلاحية فتح المستندات أو المساعد الذكي', 'error'); return; }
       if (['team', 'settings'].includes(viewId) && !isAdmin()) { showToast('هذا القسم مخصص لمدير المكتب فقط', 'error'); return; }
 
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
@@ -1771,6 +2119,17 @@
     function renderNotifications() {
       const visibleCaseNums = new Set(getVisibleCases().map(c => c.number));
       const items = [];
+      getVisibleCases().forEach(c => {
+        const rem = daysUntil(c.nextSession);
+        if (rem >= 0 && rem <= 3) {
+          items.push({
+            title: `جلسة قريبة: ${c.number} (${c.client})`,
+            sub: c.prepNotes ? `التحضير: ${c.prepNotes}` : `${c.court} — ${c.nextSession}`,
+            badge: rem === 0 ? 'اليوم!' : (rem === 1 ? 'غداً' : `بعد ${rem} أيام`),
+            urgent: true
+          });
+        }
+      });
       state.deadlines.filter(d => isAdmin() || visibleCaseNums.has(d.caseNum)).forEach(d => {
         const rem = daysUntil(d.endDate);
         items.push({ title: `${d.type} — ${d.caseNum}`, sub: `آخر موعد: ${d.endDate}`, badge: rem >= 0 ? `باقي ${rem} يوم` : 'منتهي', urgent: rem <= 7 });
@@ -1803,6 +2162,33 @@
       document.getElementById('kpiUpcomingSessions').textContent = visible.filter(c => c.status !== 'مكتملة').length;
       document.getElementById('kpiCollectedFees').textContent = formatCurrency(collected);
 
+      const rollMobile = document.getElementById('dashboardRollMobile');
+      if (rollMobile) {
+        if (!visible.length) {
+          rollMobile.innerHTML = '<div class="py-5 text-center text-xs text-slate-400">لا توجد قضايا مسندة لهذا الحساب حالياً</div>';
+        } else {
+          rollMobile.innerHTML = visible.slice(0, 5).map(c => {
+            const waMsg = encodeURIComponent(`تحية طيبة أستاذ/ ${c.client}، نحيطكم علماً من مكتب المستشار القانوني طارق عيد أن الدعوى ${c.number} أمام ${c.court} محددة لها جلسة بتاريخ ${c.nextSession}.`);
+            return `
+              <div class="rounded-2xl p-3 bg-obsidian-950/90 border border-gold-400/35 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-xs text-gold-300">${escapeHtml(c.number)}</span>
+                  ${statusBadgeHtml(c.status)}
+                </div>
+                <div class="text-xs text-white font-bold">${escapeHtml(c.client)} <span class="text-slate-400 font-normal">• ${escapeHtml(c.court)}</span></div>
+                <div class="text-[11px] text-gold-200/80">المحامي: ${escapeHtml(getLawyersNames(c.assignedTo))}</div>
+                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+                  <span class="text-[11px] text-slate-300">📅 الجلسة: <strong class="text-white">${escapeHtml(c.nextSession)}</strong></span>
+                  <div class="flex items-center gap-1.5">
+                    <a href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">واتساب</a>
+                    <button type="button" data-open-case="${c.id}" class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-400/40 text-gold-200 text-[11px] font-bold">التفاصيل</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
       const rollBody = document.getElementById('dashboardRollBody');
       if (!visible.length) {
         rollBody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">لا توجد قضايا مسندة لهذا الحساب حالياً</td></tr>';
@@ -1820,6 +2206,7 @@
         `).join('');
       }
       renderNotifications();
+      renderProWidgets();
     }
 
     function renderCasesChart() {
@@ -1965,10 +2352,111 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
           <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition"><i data-lucide="message-circle" class="w-4 h-4"></i> إرسال تحديث واتساب</a>
-          ${isAdmin() ? `<button id="deleteCaseBtn" type="button" class="text-xs text-rose-300 hover:bg-rose-500/15 font-bold px-3 py-2 rounded-xl transition">حذف القضية</button>` : ''}
+          ${(isAdmin() || hasPerm('deleteData')) ? `<button id="deleteCaseBtn" type="button" class="text-xs text-rose-300 hover:bg-rose-500/15 font-bold px-3 py-2 rounded-xl transition">حذف القضية</button>` : ''}
         </div>
       `;
 
+      
+      const detailBody = document.getElementById('detailContent');
+      if (detailBody) {
+        const docsImgs = Array.isArray(c.docsImages) ? c.docsImages : [];
+        const prepBoxHtml = `
+          <div class="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-gold-400/40 space-y-2">
+            <div class="text-xs font-extrabold text-gold-300">⏰ المطلوب تجهيزه قبل الجلسة القادمة (تذكير الـ 3 أيام)</div>
+            <div class="flex gap-2">
+              <input id="editCasePrepInput" type="text" list="smartPrepList" value="${escapeHtml(c.prepNotes || '')}" placeholder="اكتب ما يجب تجهيزه قبل الجلسة..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <button id="saveCasePrepBtn" type="button" class="btn-gold px-3 py-2 rounded-xl text-xs shrink-0">حفظ</button>
+            </div>
+          </div>
+          <div class="mt-4 p-3.5 rounded-2xl bg-obsidian-950 border border-gold-400/30 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-gold-300">📷 أرشيف صور ومستندات القضية (التوكيل / البطاقة / الصحيفة)</div>
+              <label class="btn-gold px-3 py-1.5 rounded-xl text-[11px] cursor-pointer">
+                + تصوير / إرفاق صورة
+                <input id="casePhotoUploadInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+            </div>
+            <div id="caseDocsGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${docsImgs.length ? docsImgs.map((img, i) => `
+                <div class="relative rounded-xl overflow-hidden border border-gold-400/30 bg-black">
+                  <img src="${img.dataUrl}" alt="${escapeHtml(img.label)}" class="w-full h-24 object-cover cursor-pointer" data-preview-img="${i}" />
+                  <div class="px-2 py-1 text-[10px] text-slate-200 flex items-center justify-between bg-obsidian-900">
+                    <span class="truncate">${escapeHtml(img.label)}</span>
+                    <button type="button" data-del-case-img="${i}" class="text-rose-400 font-bold">✕</button>
+                  </div>
+                </div>
+              `).join('') : '<div class="col-span-full text-xs text-slate-400">لا توجد صور مرفقة بعد؛ اضغط «تصوير / إرفاق صورة» من كاميرا الهاتف.</div>'}
+            </div>
+          </div>`;
+        detailBody.insertAdjacentHTML('beforeend', prepBoxHtml);
+
+        const savePrepBtn = document.getElementById('saveCasePrepBtn');
+        if (savePrepBtn) {
+          savePrepBtn.addEventListener('click', () => {
+            c.prepNotes = document.getElementById('editCasePrepInput').value.trim();
+            addSmartOption('prepNotes', c.prepNotes);
+            addAuditLog('تحديث خطة الجلسة', `تحديث المطلوب تجهيزه للدعوى ${c.number}`);
+            saveState();
+            renderProWidgets();
+            showToast('تم حفظ المطلوب تجهيزه قبل الجلسة');
+          });
+        }
+
+        const photoInput = document.getElementById('casePhotoUploadInput');
+        if (photoInput) {
+          photoInput.addEventListener('change', (ev) => {
+            const file = ev.target.files?.[0];
+            if (!file) return;
+            const label = prompt('اسم المستند (مثلاً: صورة التوكيل / بطاقة الموكل / صحيفة الدعوى):', 'مستند القضية') || 'مستند القضية';
+            const reader = new FileReader();
+            reader.onload = () => {
+              const imgEl = new Image();
+              imgEl.onload = () => {
+                const maxDim = 900;
+                let nw = imgEl.width, nh = imgEl.height;
+                if (nw > maxDim || nh > maxDim) {
+                  const r = Math.min(maxDim / nw, maxDim / nh);
+                  nw = Math.round(nw * r); nh = Math.round(nh * r);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = nw; canvas.height = nh;
+                canvas.getContext('2d').drawImage(imgEl, 0, 0, nw, nh);
+                const compressed = canvas.toDataURL('image/jpeg', 0.65);
+                if (!Array.isArray(c.docsImages)) c.docsImages = [];
+                c.docsImages.push({ label, dataUrl: compressed, date: getLocalIsoDate() });
+                addAuditLog('إرفاق مستند مصور', `إضافة "${label}" للدعوى ${c.number}`);
+                saveState();
+                openCaseDetail(c.id);
+                showToast('تم حفظ صورة المستند في ملف القضية');
+              };
+              imgEl.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        detailBody.querySelectorAll('[data-preview-img]').forEach(imgTag => {
+          imgTag.addEventListener('click', () => {
+            const idx = Number(imgTag.dataset.previewImg);
+            const item = c.docsImages?.[idx];
+            if (!item) return;
+            document.getElementById('imgLightboxEl').src = item.dataUrl;
+            document.getElementById('imgLightboxTitle').textContent = item.label || 'معاينة المستند';
+            document.getElementById('imgLightboxModal').classList.remove('hidden');
+          });
+        });
+        detailBody.querySelectorAll('[data-del-case-img]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.delCaseImg);
+            if (Array.isArray(c.docsImages)) {
+              c.docsImages.splice(idx, 1);
+              saveState();
+              openCaseDetail(c.id);
+              showToast('تم حذف الصورة');
+            }
+          });
+        });
+      }
       document.getElementById('caseDetailModal').classList.remove('hidden');
       if (typeof lucide !== 'undefined') lucide.createIcons();
 
@@ -1996,7 +2484,7 @@
         const note = document.getElementById('newDecisionText').value.trim();
         const nextDate = document.getElementById('newNextSessionDate').value;
         const status = document.getElementById('newCaseStatus').value;
-        if (note) c.timeline.unshift({ date: new Date().toISOString().slice(0, 10), note: `${note} (${currentUser.name})` });
+        if (note) c.timeline.unshift({ date: getLocalIsoDate(), note: `${note} (${currentUser.name})` });
         if (nextDate) c.nextSession = nextDate;
         c.status = status;
         addAuditLog('قرار جلسة', `تحديث الدعوى ${c.number} (${status}) — الجلسة: ${nextDate}`);
@@ -2015,6 +2503,7 @@
       const delBtn = document.getElementById('deleteCaseBtn');
       if (delBtn) {
         delBtn.addEventListener('click', () => {
+          if (!confirm(`هل أنت متأكد من حذف الدعوى ${c.number} نهائياً؟`)) return;
           state.cases = state.cases.filter(x => x.id !== c.id);
           addAuditLog('حذف قضية', `حذف الدعوى ${c.number}`);
           saveState(); document.getElementById('caseDetailModal').classList.add('hidden');
@@ -2055,7 +2544,7 @@
       d.setDate(d.getDate() + Number(daysStr) + dist);
       let shifted = false;
       if (skipWeekend) { while (d.getDay() === 5 || d.getDay() === 6) { d.setDate(d.getDate() + 1); shifted = true; } }
-      const endIso = d.toISOString().slice(0, 10);
+      const endIso = getLocalIsoDate(d);
       const rem = daysUntil(endIso);
       document.getElementById('calcEndDateText').textContent = endIso;
       document.getElementById('calcRemainingText').textContent = rem >= 0 ? `${rem} يوماً` : `منتهي منذ ${Math.abs(rem)} يوم`;
@@ -2185,7 +2674,7 @@
       const cId = document.getElementById('tplCaseSelect').value;
       const visible = getVisibleCases();
       const c = visible.find(x => x.id === cId) || visible[0] || { number: '---', client: '---', opponent: '---', court: '---', subject: '---', nextSession: '---' };
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getLocalIsoDate();
       let text = '';
       if (type === 'warning') text = `إنه في يوم ............ الموافق ${today}\nبناءً على طلب السيد/ ${c.client} ومحله المختار مكتب المستشار القانوني أ. طارق عيد.\nالمعلن إليه: السيد/ ${c.opponent}\nالموضوع: إنذار رسمي بشأن (${c.subject}) — دعوى ${c.number} أمام ${c.court}.\nإعداد: ${currentUser.name}`;
       else if (type === 'lease') text = `عقد إيجار محدد المدة بتاريخ ${today}\nالطرف الأول: ${c.client}\nالطرف الثاني: ${c.opponent}\nمكتب المستشار القانوني طارق عيد.`;
@@ -2243,7 +2732,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getLocalIsoDate();
       document.getElementById('calcStartDate').value = todayIso;
       document.getElementById('bfDate').value = todayIso;
       document.getElementById('finDate').value = todayIso;
@@ -2310,6 +2799,23 @@
           const parsed = JSON.parse(raw);
           if (!parsed.apiKey || !parsed.projectId) throw new Error('invalid');
           localStorage.setItem(FIREBASE_CFG_KEY, raw);
+          initFirebaseFromStorage();
+          addAuditLog('ربط قاعدة بيانات', `تفعيل المزامنة السحابية مع مشروع ${parsed.projectId}`);
+          saveState();
+          showToast('تم تفعيل الربط والمزامنة السحابية مع Firebase');
+        } catch (err) {
+          showToast('تأكد من لصق كود JSON الصحيح لإعدادات Firebase', 'error');
+        }
+      });
+
+      // Lightbox close handlers
+      const lbModal = document.getElementById('imgLightboxModal');
+      const lbClose = document.getElementById('closeImgLightbox');
+      if (lbClose && lbModal) {
+        lbClose.addEventListener('click', () => lbModal.classList.add('hidden'));
+        lbModal.addEventListener('click', (e) => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
+      }
+
     
       const presetSel = document.getElementById('lwRolePreset');
       if (presetSel) {
@@ -2376,14 +2882,288 @@
         }
       });
 
-      initFirebaseFromStorage();
-          addAuditLog('ربط قاعدة بيانات', `تفعيل المزامنة السحابية مع مشروع ${parsed.projectId}`);
-          saveState();
-          showToast('تم تفعيل الربط والمزامنة السحابية مع Firebase');
-        } catch (err) {
-          showToast('تأكد من لصق كود JSON الصحيح لإعدادات Firebase', 'error');
+
+      // One-time seed of 3 upcoming test cases (+1, +2, +3 days) so user can test the glowing beacon immediately
+      function ensureV11DemoCases() {
+        if (state.seededV11DemoCases) return;
+        const addDaysIso = (n) => {
+          const d = new Date();
+          d.setDate(d.getDate() + n);
+          return getLocalIsoDate(d);
+        };
+        const adminId = state.users[0]?.id || 'u_admin';
+        const demo3 = [
+          {
+            id: 'demo_v11_1',
+            number: 'اختبار 101 لسنة 2026',
+            type: 'مدني كلي',
+            client: 'شركة الدلتا للمقاولات (اختباري)',
+            court: 'محكمة المنصورة الابتدائية',
+            stage: 'أول درجة',
+            status: 'جلسة قادمة',
+            nextSession: addDaysIso(1),
+            subject: 'دعوى صحة ونفاذ عقد بيع (قضية اختبارية)',
+            prepNotes: 'تجهيز مذكرة دفاع نهائية + أصل التوكيل',
+            assignedTo: [adminId],
+            docsImages: [],
+            timeline: [{ date: addDaysIso(0), note: 'قضية اختبارية مضافة لتجربة التنبيه المضيء' }]
+          },
+          {
+            id: 'demo_v11_2',
+            number: 'اختبار 102 لسنة 2026',
+            type: 'تجاري واقتصادي',
+            client: 'مؤسسة النور للتجارة (اختباري)',
+            court: 'محكمة استئناف القاهرة',
+            stage: 'استئناف',
+            status: 'جلسة قادمة',
+            nextSession: addDaysIso(2),
+            subject: 'مطالبة مالية وتعويض تجاري (قضية اختبارية)',
+            prepNotes: 'تقديم حافظة مستندات + سداد أمانة الخبير',
+            assignedTo: [adminId],
+            docsImages: [],
+            timeline: [{ date: addDaysIso(0), note: 'قضية اختبارية مضافة لتجربة التنبيه المضيء' }]
+          },
+          {
+            id: 'demo_v11_3',
+            number: 'اختبار 103 لسنة 2026',
+            type: 'أحوال شخصية (أسرة)',
+            client: 'أ. سارة محمود (اختباري)',
+            court: 'محكمة الأسرة',
+            stage: 'أول درجة',
+            status: 'جلسة قادمة',
+            nextSession: addDaysIso(3),
+            subject: 'دعوى نفقة ومصاريف دراسية (قضية اختبارية)',
+            prepNotes: 'إعلان الشهود ومراجعة شهادة التحريات',
+            assignedTo: [adminId],
+            docsImages: [],
+            timeline: [{ date: addDaysIso(0), note: 'قضية اختبارية مضافة لتجربة التنبيه المضيء' }]
+          }
+        ];
+        demo3.reverse().forEach(dc => {
+          if (!state.cases.some(c => c.id === dc.id)) state.cases.unshift(dc);
+        });
+        state.seededV11DemoCases = true;
+        saveState();
+      }
+      ensureV11DemoCases();
+
+      // Glowing Beacon & Auto-Show/Hide Floating Toast Controller
+      let beaconToastMuted = false;
+      const beaconBtnEl = document.getElementById('urgentCasesBeaconBtn');
+      const beaconToastEl = document.getElementById('urgentBeaconToast');
+      const closeToastBtn = document.getElementById('closeBeaconToastBtn');
+
+      function jumpToUrgentSection() {
+        switchView('dashboard');
+        if (beaconToastEl) {
+          beaconToastEl.classList.remove('beacon-toast-visible');
+          beaconToastEl.classList.add('beacon-toast-hidden');
         }
+        setTimeout(() => {
+          const target = document.getElementById('threeDayReminderBox');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+
+      window.__showLoginBalloon = function(force) {
+        if (!beaconToastEl || (!force && beaconToastMuted) || !currentUser) return;
+        beaconToastEl.classList.remove('beacon-toast-hidden');
+        beaconToastEl.classList.add('beacon-toast-visible');
+        clearTimeout(window.__beaconHideTimer);
+        window.__beaconHideTimer = setTimeout(() => {
+          beaconToastEl.classList.remove('beacon-toast-visible');
+          beaconToastEl.classList.add('beacon-toast-hidden');
+        }, 6000);
+      };
+      function pulseBeaconToastOnce() {
+        if (!beaconToastEl || beaconToastMuted || !currentUser || !window.__hasUrgentSoonCases) return;
+        beaconToastEl.classList.remove('beacon-toast-hidden');
+        beaconToastEl.classList.add('beacon-toast-visible');
+        setTimeout(() => {
+          beaconToastEl.classList.remove('beacon-toast-visible');
+          beaconToastEl.classList.add('beacon-toast-hidden');
+        }, 5500);
+      }
+
+      if (beaconBtnEl) beaconBtnEl.addEventListener('click', jumpToUrgentSection);
+      if (beaconToastEl) beaconToastEl.addEventListener('click', (e) => {
+        if (e.target.closest('#closeBeaconToastBtn')) return;
+        jumpToUrgentSection();
       });
+      if (closeToastBtn) closeToastBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        beaconToastMuted = true;
+        beaconToastEl.classList.remove('beacon-toast-visible');
+        beaconToastEl.classList.add('beacon-toast-hidden');
+      });
+
+      setTimeout(pulseBeaconToastOnce, 2200);
+      setInterval(pulseBeaconToastOnce, 18000);
+
+      const shareRollBtn = document.getElementById('shareRollWaBtn');
+      if (shareRollBtn) {
+        shareRollBtn.addEventListener('click', () => {
+          const soon = getVisibleCases().map(c => ({ ...c, rem: daysUntil(c.nextSession) })).filter(c => c.rem >= 0 && c.rem <= 3);
+          const lines = soon.map(c => `• دعوى ${c.number} (${c.client}) — ${c.court} — ${c.nextSession}${c.prepNotes ? ' | المطلوب: ' + c.prepNotes : ''}`);
+          const msg = encodeURIComponent(`رول الجلسات القادمة — مكتب أ. طارق عيد:\n\n${lines.join('\n')}`);
+          window.open(`https://wa.me/?text=${msg}`, '_blank');
+        });
+      }
+
+      const pushBtn = document.getElementById('enablePushNotifBtn');
+      if (pushBtn) {
+        pushBtn.addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('المتصفح لا يدعم إشعارات النظام', 'info');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            const soon = getVisibleCases().filter(c => { const r = daysUntil(c.nextSession); return r >= 0 && r <= 3; });
+            new Notification('تنبيه مكتب أ. طارق عيد', {
+              body: soon.length ? `لديك ${soon.length} جلسات خلال الـ 3 أيام القادمة. افتح التطبيق لمراجعة خطة التحضير.` : 'تم تفعيل تنبيهات الجلسات بنجاح!'
+            });
+            showToast('تم تفعيل تنبيهات الهاتف بنجاح');
+          } else {
+            showToast('يرجى السماح بالإشعارات من إعدادات المتصفح', 'info');
+          }
+        });
+      }
+
+      const addTaskForm = document.getElementById('addTaskForm');
+      if (addTaskForm) {
+        addTaskForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!Array.isArray(state.tasks)) state.tasks = [];
+          const title = document.getElementById('taskTitle').value.trim();
+          const assigneeId = document.getElementById('taskAssignee').value;
+          const dueDate = document.getElementById('taskDue').value;
+          state.tasks.unshift({ id: 't_' + Date.now(), title, assigneeId, dueDate, done: false });
+          addAuditLog('إسناد مهمة', `إسناد مهمة "${title}"`);
+          saveState();
+          e.target.reset();
+          renderProWidgets();
+          showToast('تم إسناد المهمة بنجاح');
+        });
+      }
+
+      const poaForm = document.getElementById('poaForm');
+      if (poaForm) {
+        poaForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!Array.isArray(state.poas)) state.poas = [];
+          const p = {
+            id: 'poa_' + Date.now(),
+            client: document.getElementById('poaClient').value.trim(),
+            number: document.getElementById('poaNumber').value.trim(),
+            type: document.getElementById('poaType').value,
+            office: document.getElementById('poaOffice').value.trim(),
+            date: getLocalIsoDate()
+          };
+          state.poas.unshift(p);
+          addAuditLog('حفظ توكيل', `إضافة توكيل ${p.number} للموكل ${p.client}`);
+          saveState();
+          e.target.reset();
+          renderProWidgets();
+          showToast('تم حفظ التوكيل في الخزنة');
+        });
+      }
+      const poaSearch = document.getElementById('poaSearchInput');
+      if (poaSearch) poaSearch.addEventListener('input', renderProWidgets);
+
+      const feeInput = document.getElementById('feeClaimAmount');
+      if (feeInput) {
+        feeInput.addEventListener('input', () => {
+          const val = parseFloat(feeInput.value) || 0;
+          const box = document.getElementById('feeCalcResult');
+          if (!box) return;
+          if (val <= 0) { box.innerHTML = '<div>أدخل مبلغ المطالبة لحساب الرسوم النسبية (5%) + صندوق الخدمات (2.5%).</div>'; return; }
+          const rel = val * 0.05;
+          const srv = val * 0.025;
+          const tot = rel + srv;
+          box.innerHTML = `
+            <div class="flex justify-between"><span>الرسوم النسبية (5%):</span><strong class="text-white">${rel.toLocaleString('ar-EG')} ج.م</strong></div>
+            <div class="flex justify-between"><span>رسوم صندوق الخدمات (2.5%):</span><strong class="text-white">${srv.toLocaleString('ar-EG')} ج.م</strong></div>
+            <div class="flex justify-between pt-1.5 border-t border-gold-400/25 text-gold-300 font-extrabold"><span>الإجمالي التقديري (7.5%):</span><span>${tot.toLocaleString('ar-EG')} ج.م</span></div>`;
+        });
+      }
+
+      const calcInhBtn = document.getElementById('calcInhBtn');
+      if (calcInhBtn) {
+        calcInhBtn.addEventListener('click', () => {
+          const total = parseFloat(document.getElementById('inhTotal').value) || 0;
+          const spouse = document.getElementById('inhSpouse').value;
+          const hasFather = document.getElementById('inhFather').checked;
+          const hasMother = document.getElementById('inhMother').checked;
+          const sons = Math.max(0, parseInt(document.getElementById('inhSons').value) || 0);
+          const daughters = Math.max(0, parseInt(document.getElementById('inhDaughters').value) || 0);
+          const box = document.getElementById('inhCalcResult');
+          if (total <= 0) { box.innerHTML = 'أدخل قيمة التركة أولاً.'; return; }
+          const hasChildren = (sons + daughters) > 0;
+          const shares = [];
+          const isUmariyya = !hasChildren && hasFather && hasMother && (spouse === 'wife' || spouse === 'husband');
+          if (isUmariyya) {
+            const spFrac = spouse === 'wife' ? 1/4 : 1/2;
+            const afterSp = 1 - spFrac;
+            shares.push({ label: spouse === 'wife' ? 'الزوجة (1/4)' : 'الزوج (1/2)', frac: spFrac });
+            shares.push({ label: 'الأم (1/3 الباقي — مسألة عُمرية)', frac: afterSp / 3 });
+            shares.push({ label: 'الأب (الباقي تعصيباً)', frac: afterSp * (2/3) });
+          } else {
+            if (spouse === 'wife') shares.push({ label: `الزوجة (${hasChildren ? '1/8' : '1/4'})`, frac: hasChildren ? 1/8 : 1/4 });
+            if (spouse === 'husband') shares.push({ label: `الزوج (${hasChildren ? '1/4' : '1/2'})`, frac: hasChildren ? 1/4 : 1/2 });
+            if (hasMother) shares.push({ label: `الأم (${hasChildren ? '1/6' : '1/3'})`, frac: hasChildren ? 1/6 : 1/3 });
+            if (hasFather && hasChildren) shares.push({ label: 'الأب (1/6 فرضاً)', frac: 1/6 });
+            if (sons === 0 && daughters > 0) shares.push({ label: daughters === 1 ? 'البنت (1/2)' : `البنات (${daughters}) — (2/3)`, frac: daughters === 1 ? 1/2 : 2/3, perCount: daughters, perLabel: 'نصيب كل بنت' });
+            const sumFixed = shares.reduce((a, x) => a + x.frac, 0);
+            if (sumFixed > 1) {
+              // حالة العول: تقليل الفروض بنسبة متساوية
+              shares.forEach(s => { s.frac = s.frac / sumFixed; s.label += ' (بالعول)'; });
+            } else {
+              const remFrac = Math.max(0, 1 - sumFixed);
+              if (sons > 0 && remFrac > 0) {
+                const parts = sons * 2 + daughters;
+                shares.push({ label: `الأبناء (${sons})`, frac: remFrac * ((sons * 2) / parts), perCount: sons, perLabel: 'نصيب كل ابن' });
+                if (daughters > 0) shares.push({ label: `البنات (${daughters})`, frac: remFrac * (daughters / parts), perCount: daughters, perLabel: 'نصيب كل بنت' });
+              } else if (hasFather && remFrac > 0) {
+                shares.push({ label: 'الأب (الباقي تعصيباً)', frac: remFrac });
+              }
+            }
+          }
+          const rows = shares.map(s => {
+            const amt = total * s.frac;
+            if (s.perCount && s.perCount > 1) return `${s.perLabel} (${s.perCount}): ${Math.round(amt / s.perCount).toLocaleString('ar-EG')} ج.م (الإجمالي: ${Math.round(amt).toLocaleString('ar-EG')} ج.م)`;
+            return `${s.label}: ${Math.round(amt).toLocaleString('ar-EG')} ج.م`;
+          });
+          box.innerHTML = rows.map(r => `<div class="text-gold-200 font-bold">• ${r}</div>`).join('') + '<div class="text-[10px] text-slate-400 pt-1">* حساب تقديري استرشادي ويُراجع شرعياً في حالات الحجب والعول الخاصة.</div>';
+        });
+      }
+
+      document.body.addEventListener('click', (e) => {
+        const tg = e.target.closest('[data-toggle-task]');
+        if (tg) {
+          const t = (state.tasks || []).find(x => x.id === tg.dataset.toggleTask);
+          if (t) {
+            t.done = !t.done;
+            addAuditLog('تحديث مهمة', `${t.done ? 'إنجاز' : 'إعادة فتح'} مهمة: ${t.title}`);
+            saveState(); renderProWidgets();
+          }
+        }
+        const dt = e.target.closest('[data-del-task]');
+        if (dt && (isAdmin() || hasPerm('deleteData'))) {
+          if (!confirm('هل تريد حذف هذه المهمة؟')) return;
+          state.tasks = (state.tasks || []).filter(x => x.id !== dt.dataset.delTask);
+          saveState(); renderProWidgets();
+        }
+        const dp = e.target.closest('[data-del-poa]');
+        if (dp && (isAdmin() || hasPerm('deleteData'))) {
+          if (!confirm('هل تريد حذف هذا التوكيل من الخزنة؟')) return;
+          state.poas = (state.poas || []).filter(x => x.id !== dp.dataset.delPoa);
+          saveState(); renderProWidgets();
+        }
+
+      });
+
+
       document.getElementById('disconnectFirebaseBtn').addEventListener('click', () => {
         try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
         if (unsubscribeFirestore) { unsubscribeFirestore(); unsubscribeFirestore = null; }
@@ -2416,6 +3196,7 @@
         const delU = e.target.closest('[data-del-user]');
         if (delU) {
           const u = state.users.find(x => x.id === delU.dataset.delUser);
+          if (!confirm(`هل أنت متأكد من حذف حساب ${u?.name || 'هذا المحامي'}؟`)) return;
           state.users = state.users.filter(x => x.id !== delU.dataset.delUser);
           addAuditLog('حذف حساب', `حذف حساب المحامي ${u?.name || ''}`);
           saveState(); populateLawyerSelects(); renderTeam(); showToast('تم حذف الحساب', 'info'); return;
@@ -2428,7 +3209,7 @@
         const delDl = e.target.closest('[data-del-dl]');
         if (delDl) { state.deadlines = state.deadlines.filter(d => d.id !== delDl.dataset.delDl); saveState(); renderDeadlines(); renderDashboard(); showToast('تم حذف الموعد', 'info'); }
         const delCl = e.target.closest('[data-del-client]');
-        if (delCl) { state.clients = state.clients.filter(c => c.id !== delCl.dataset.delClient); saveState(); renderClients(); renderDashboard(); showToast('تم حذف الموكل', 'info'); }
+        if (delCl && (isAdmin() || hasPerm('deleteData'))) { if (!confirm('هل أنت متأكد من حذف هذا الموكل؟')) return; state.clients = state.clients.filter(c => c.id !== delCl.dataset.delClient); saveState(); renderClients(); renderDashboard(); showToast('تم حذف الموكل', 'info'); }
         const cycBf = e.target.closest('[data-cycle-bailiff]');
         if (cycBf) {
           const item = state.bailiffs.find(b => b.id === cycBf.dataset.cycleBailiff);
@@ -2493,11 +3274,13 @@
           nextSession: document.getElementById('cNextSession').value,
           totalFees: Number(document.getElementById('cTotalFees').value || 0),
           paidFees: Number(document.getElementById('cPaidFees').value || 0),
+          prepNotes: (document.getElementById('cPrepNotes')?.value || '').trim(),
+          docsImages: [],
           timeline: [{ date: todayIso, note: `تم قيد القضية بواسطة ${currentUser.name}` }],
           docs: []
         };
         state.cases.unshift(newCase);
-        addAuditLog('إضافة قضية', `قيد الدعوى ${newCase.number} — المسؤول: ${getLawyersNames(newCase.assignedTo)}`);
+        addSmartOption('courts', document.getElementById('cCourt').value); addSmartOption('caseTypes', document.getElementById('cType').value); addSmartOption('subjects', document.getElementById('cSubject').value); addSmartOption('prepNotes', document.getElementById('cPrepNotes')?.value || ''); addAuditLog('إضافة قضية', `قيد الدعوى ${newCase.number} — المسؤول: ${getLawyersNames(newCase.assignedTo)}`);
         saveState(); e.target.reset(); closeAddCase(); refreshAllActiveViews();
         showToast('تمت إضافة القضية: ' + newCase.number);
       });
@@ -2545,6 +3328,7 @@
         const title = document.getElementById('finTitle').value.trim();
         const amt = Number(document.getElementById('finAmount').value || 0);
         state.transactions.unshift({ id: 't' + Date.now(), type: document.getElementById('finType').value, title, client: document.getElementById('finClient').value.trim(), amount: amt, date: document.getElementById('finDate').value });
+        addSmartOption('financeItems', title);
         addAuditLog('سند مالي', `${title} — ${formatCurrency(amt)}`);
         saveState(); e.target.reset(); document.getElementById('finDate').value = todayIso; renderFinance(); renderDashboard(); showToast('تم حفظ السند المالي');
       });
@@ -2590,6 +3374,7 @@
         reader.readAsText(file);
       });
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        if (!confirm('تحذير: سيؤدي هذا إلى مسح جميع البيانات الحالية واستعادة البيانات الافتراضية على هذا الجهاز والسحابة! هل أنت متأكد؟')) return;
         state = JSON.parse(JSON.stringify(DEFAULT_STATE)); currentUser = state.users[0]; saveState(); applyRolePermissions(); showToast('تمت استعادة البيانات الافتراضية', 'info');
       });
       document.getElementById('apiSettingsForm').addEventListener('submit', (e) => {
