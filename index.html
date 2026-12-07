@@ -15,6 +15,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-analytics-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1040,6 +1041,16 @@
     const GEMINI_KEY_STORAGE = 'mohamy_tarek_eid_gemini_key';
     const FIREBASE_CFG_KEY = 'mohamy_tarek_eid_firebase_cfg';
 
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAjJuGDDh8AL9rVJ-Ul0jnaCuuV9Aiyz_w",
+      authDomain: "m-salah-ai.firebaseapp.com",
+      projectId: "m-salah-ai",
+      storageBucket: "m-salah-ai.firebasestorage.app",
+      messagingSenderId: "331852626033",
+      appId: "1:331852626033:web:5e8fe7bb65a711966e03d0",
+      measurementId: "G-058RV6HFQ3"
+    };
+
     const DEFAULT_STATE = {
       users: [
         { id: 'u_admin', name: 'أ. طارق عيد', username: 'tarek', email: 'tarek@office.eg', password: '123', role: 'admin', active: true, specialty: 'مدير المكتب والمستشار القانوني', perms: { finance: true, allCases: true, reports: true } },
@@ -1207,14 +1218,17 @@
     function initFirebaseFromStorage() {
       let rawCfg = '';
       try { rawCfg = localStorage.getItem(FIREBASE_CFG_KEY) || ''; } catch (e) {}
-      if (!rawCfg || typeof firebase === 'undefined') {
+      if (rawCfg === 'disabled' || typeof firebase === 'undefined') {
         updateFirebaseBadge(false);
         return;
       }
       try {
-        const cfg = JSON.parse(rawCfg);
-        document.getElementById('firebaseConfigInput').value = rawCfg;
+        const cfg = rawCfg ? JSON.parse(rawCfg) : DEFAULT_FIREBASE_CONFIG;
+        document.getElementById('firebaseConfigInput').value = JSON.stringify(cfg, null, 2);
         const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+        if (typeof firebase.analytics === 'function' && cfg.measurementId) {
+          try { firebase.analytics(app); } catch (e) {}
+        }
         db = app.firestore();
         db.enablePersistence().catch(() => {});
         if (unsubscribeFirestore) unsubscribeFirestore();
@@ -2072,7 +2086,7 @@
         }
       });
       document.getElementById('disconnectFirebaseBtn').addEventListener('click', () => {
-        try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
+        try { localStorage.setItem(FIREBASE_CFG_KEY, 'disabled'); } catch (e) {}
         if (unsubscribeFirestore) { unsubscribeFirestore(); unsubscribeFirestore = null; }
         db = null;
         document.getElementById('firebaseConfigInput').value = '';
