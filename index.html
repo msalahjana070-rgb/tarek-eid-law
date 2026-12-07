@@ -15,7 +15,6 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-analytics-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1040,7 +1039,6 @@
     const SESSION_USER_KEY = 'mohamy_tarek_eid_user_v4';
     const GEMINI_KEY_STORAGE = 'mohamy_tarek_eid_gemini_key';
     const FIREBASE_CFG_KEY = 'mohamy_tarek_eid_firebase_cfg';
-
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAjJuGDDh8AL9rVJ-Ul0jnaCuuV9Aiyz_w",
       authDomain: "m-salah-ai.firebaseapp.com",
@@ -1183,7 +1181,7 @@
           if (found) return found;
         }
       } catch (e) {}
-      return state.users[0];
+      return null;
     }
 
     function addAuditLog(action, details) {
@@ -1218,17 +1216,17 @@
     function initFirebaseFromStorage() {
       let rawCfg = '';
       try { rawCfg = localStorage.getItem(FIREBASE_CFG_KEY) || ''; } catch (e) {}
-      if (rawCfg === 'disabled' || typeof firebase === 'undefined') {
+      if (!rawCfg) {
+        rawCfg = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+      }
+      if (typeof firebase === 'undefined') {
         updateFirebaseBadge(false);
         return;
       }
       try {
-        const cfg = rawCfg ? JSON.parse(rawCfg) : DEFAULT_FIREBASE_CONFIG;
-        document.getElementById('firebaseConfigInput').value = JSON.stringify(cfg, null, 2);
+        const cfg = JSON.parse(rawCfg);
+        document.getElementById('firebaseConfigInput').value = rawCfg;
         const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
-        if (typeof firebase.analytics === 'function' && cfg.measurementId) {
-          try { firebase.analytics(app); } catch (e) {}
-        }
         db = app.firestore();
         db.enablePersistence().catch(() => {});
         if (unsubscribeFirestore) unsubscribeFirestore();
@@ -1419,6 +1417,10 @@
     }
 
     function refreshAllActiveViews() {
+      if (!currentUser) {
+        if (!document.getElementById('loginScreen').classList.contains('hidden')) showLoginScreen();
+        return;
+      }
       renderDashboard();
       renderCases();
       renderTeam();
@@ -1485,7 +1487,7 @@
                     <button type="button" data-toggle-user="${u.id}" class="${active ? 'text-amber-300' : 'text-emerald-300'} font-bold hover:underline">${active ? 'إيقاف' : 'تفعيل'}</button>
                     <button type="button" data-del-user="${u.id}" class="text-rose-300 font-bold hover:underline">حذف</button>
                   </div>
-                ` : '<span class="text-[11px] text-slate-400">الحساب الرئيسي</span>'}
+                ` : `<button type="button" data-edit-user="${u.id}" class="text-sky-300 font-bold hover:underline">تغيير كلمة المرور</button>`}
               </div>
             </div>
           `;
@@ -2086,7 +2088,7 @@
         }
       });
       document.getElementById('disconnectFirebaseBtn').addEventListener('click', () => {
-        try { localStorage.setItem(FIREBASE_CFG_KEY, 'disabled'); } catch (e) {}
+        try { localStorage.removeItem(FIREBASE_CFG_KEY); } catch (e) {}
         if (unsubscribeFirestore) { unsubscribeFirestore(); unsubscribeFirestore = null; }
         db = null;
         document.getElementById('firebaseConfigInput').value = '';
@@ -2302,8 +2304,12 @@
         document.getElementById('geminiKeyInput').value = ''; updateAiBadge(); showToast('تم مسح المفتاح', 'info');
       });
 
-      applyRolePermissions();
       initFirebaseFromStorage();
+      if (currentUser) {
+        applyRolePermissions();
+      } else {
+        showLoginScreen();
+      }
       if (typeof lucide !== 'undefined') lucide.createIcons();
     });
   </script>
