@@ -179,6 +179,22 @@
   <div id="toastContainer" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none no-print"></div>
 
   <!-- LOGIN SCREEN -->
+  
+  <!-- AUTO PWA INSTALL MODAL (Pops up immediately on first open until installed) -->
+  <div id="pwaInstallBanner" class="hidden fixed inset-0 z-[999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="w-full max-w-sm rounded-3xl p-6 bg-obsidian-900 border-2 border-gold-400/75 shadow-2xl text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 text-black font-black flex items-center justify-center shadow-xl text-3xl">⚖️</div>
+      <div class="space-y-1.5">
+        <h3 class="font-extrabold text-lg text-gold-300">تثبيت تطبيق طارق عيد على هاتفك</h3>
+        <p id="pwaInstallDesc" class="text-xs text-slate-300 leading-relaxed">ثبّت التطبيق الآن ليظهر كأيقونة مستقلة على شاشة هاتفك ويدخل مباشرةً بدون متصفح.</p>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button id="pwaInstallBtn" type="button" class="btn-gold w-full py-3 px-4 rounded-xl text-sm font-extrabold shadow-lg">📲 تثبيت التطبيق على الهاتف الآن</button>
+        <button id="pwaDismissBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-300 text-xs font-bold">متابعة عبر المتصفح (لاحقاً)</button>
+      </div>
+    </div>
+  </div>
+
   <div id="loginScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex items-center justify-center p-4 overflow-y-auto no-print">
     <div class="w-full max-w-md gold-tile rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
       <div class="text-center space-y-2">
@@ -2596,6 +2612,71 @@
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
     });
+  </script>
+
+
+  <script>
+    (function setupAutoPwaInstall() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) return;
+
+      let deferredPrompt = null;
+      const banner = document.getElementById('pwaInstallBanner');
+      const installBtn = document.getElementById('pwaInstallBtn');
+      const dismissBtn = document.getElementById('pwaDismissBtn');
+      const descEl = document.getElementById('pwaInstallDesc');
+      if (!banner || !installBtn || !dismissBtn) return;
+
+      const ua = navigator.userAgent || '';
+      const isIos = /iPhone|iPad|iPod/i.test(ua);
+
+      function showBanner() {
+        if (sessionStorage.getItem('pwa_banner_dismissed') === '1') return;
+        banner.classList.remove('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (descEl) descEl.textContent = 'اضغط على الزر الذهبي بالأسفل لتثبيت تطبيق مكتب أ. طارق عيد مباشرةً على شاشة هاتفك.';
+        showBanner();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        banner.classList.add('hidden');
+      });
+
+      // Pop up immediately after 600ms on first open so every user sees the install prompt right away
+      setTimeout(() => {
+        if (isIos && descEl) {
+          descEl.textContent = 'على الآيفون: اضغط زر المشاركة (⬆️) أسفل متصفح Safari ثم اختر «إضافة إلى الشاشة الرئيسية».';
+          installBtn.textContent = 'فهمت خطوات التثبيت';
+        }
+        showBanner();
+      }, 600);
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (e) {}
+          deferredPrompt = null;
+          banner.classList.add('hidden');
+        } else if (isIos) {
+          banner.classList.add('hidden');
+          sessionStorage.setItem('pwa_banner_dismissed', '1');
+        } else {
+          if (descEl) {
+            descEl.textContent = 'للتثبيت الآن: افتح الرابط في متصفح Google Chrome ثم اضغط الثلاث نقاط (⋮) أعلى اليسار واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+          }
+        }
+      });
+
+      dismissBtn.addEventListener('click', () => {
+        banner.classList.add('hidden');
+        sessionStorage.setItem('pwa_banner_dismissed', '1');
+      });
+    })();
   </script>
 
   <script>
