@@ -148,6 +148,18 @@
       body { background: #ffffff !important; color: #000000 !important; }
       #printArea { display: block !important; }
     }
+  
+    /* === ADMIN CUSTOM THEMES & ACCESSIBILITY === */
+    body.theme-royal-navy { background-color: #060d1f !important; }
+    body.theme-royal-navy .gold-tile { background: linear-gradient(155deg, #0f1f42 0%, #09132b 100%) !important; border-color: rgba(212, 175, 55, 0.5) !important; }
+    body.theme-emerald-gold { background-color: #041612 !important; }
+    body.theme-emerald-gold .gold-tile { background: linear-gradient(155deg, #0b2922 0%, #061a15 100%) !important; border-color: rgba(212, 175, 55, 0.5) !important; }
+    body.theme-slate-dark { background-color: #0f172a !important; }
+    body.theme-slate-dark .gold-tile { background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%) !important; border-color: rgba(244, 208, 120, 0.4) !important; }
+    body.font-large { font-size: 17px !important; }
+    body.font-xlarge { font-size: 19px !important; }
+    body.no-anim *, body.no-anim .tile-icon, body.no-anim .gold-tile { transition: none !important; animation: none !important; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -282,6 +294,10 @@
 
       <!-- VIEW 1: DASHBOARD -->
       <section id="view-dashboard" class="view-section active space-y-5">
+        <div id="officeAnnouncementBar" class="hidden rounded-2xl p-3.5 bg-gradient-to-l from-gold-500/20 via-amber-500/15 to-obsidian-900 border border-gold-400/50 flex items-center gap-3 shadow-lg">
+          <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-black text-[11px] font-extrabold shrink-0">تنبيه إداري</span>
+          <div id="officeAnnouncementText" class="text-xs sm:text-sm font-bold text-gold-100 leading-relaxed"></div>
+        </div>
 
         <!-- 8 Glossy Black & Gold Icon Tiles -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5">
@@ -405,10 +421,10 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="gold-tile rounded-2xl p-5 flex items-center justify-between gap-4">
             <div class="space-y-2 text-right">
-              <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+              <p id="quoteTextEl" class="text-sm sm:text-base font-bold text-white leading-relaxed">
                 "العدل أساس الملك ..<br/>ومهنتنا رسالة قبل أن تكون مهنة"
               </p>
-              <div class="text-xs font-extrabold text-gold-300">— طارق عيد</div>
+              <div id="quoteAuthorEl" class="text-xs font-extrabold text-gold-300">— طارق عيد</div>
             </div>
             <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-400/35 flex items-center justify-center shrink-0">
               <svg class="tile-icon w-9 h-9" viewBox="0 0 24 24" fill="url(#goldMetal)">
@@ -448,6 +464,12 @@
         <div class="relative w-full rounded-2xl overflow-hidden border border-gold-400/25 opacity-95">
           <img src="data:image/jpeg;base64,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" alt="أفق القاهرة والأهرامات" class="w-full h-14 sm:h-16 object-cover object-center block" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-[#060608]/40 pointer-events-none"></div>
+        </div>
+      
+        <!-- Custom Admin Links / Extra Modules -->
+        <div id="customLinksDashboard" class="hidden space-y-2.5">
+          <div class="text-xs font-extrabold text-gold-300 px-1">روابط وأقسام إضافية للمكتب</div>
+          <div id="customLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </section>
 
@@ -497,10 +519,19 @@
 
             <div class="flex flex-wrap items-center gap-4 p-3 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs text-slate-200">
               <span class="font-bold text-gold-300">الصلاحيات الممنوحة:</span>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permFinance" type="checkbox" class="rounded text-gold-500" /><span>الاطلاع على الحسابات والأتعاب</span></label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permAllCases" type="checkbox" class="rounded text-gold-500" /><span>رؤية قضايا زملائه</span></label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permReports" type="checkbox" checked class="rounded text-gold-500" /><span>التقارير والإحصائيات</span></label>
-              <button type="submit" class="btn-gold mr-auto text-xs py-2 px-5 rounded-xl">إنشاء حساب المحامي</button>
+              <select id="lwRolePreset" class="px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-gold-400/40 text-gold-200 text-xs font-bold">
+                <option value="lawyer">قالب سريع: محامي</option>
+                <option value="accountant">قالب سريع: محاسب</option>
+                <option value="staff">قالب سريع: موظف / سكرتارية</option>
+              </select>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permEditCases" type="checkbox" checked class="rounded text-gold-500" /><span>إضافة وتعديل القضايا</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permDeleteData" type="checkbox" class="rounded text-gold-500" /><span>حذف البيانات</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permAllCases" type="checkbox" class="rounded text-gold-500" /><span>رؤية قضايا المكتب بالكامل</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permFinance" type="checkbox" class="rounded text-gold-500" /><span>الحسابات والأتعاب</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permReports" type="checkbox" checked class="rounded text-gold-500" /><span>التقارير</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permDocs" type="checkbox" checked class="rounded text-gold-500" /><span>المستندات والنماذج</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="permAi" type="checkbox" checked class="rounded text-gold-500" /><span>المساعد الذكي</span></label>
+              <button type="submit" class="btn-gold mr-auto text-xs py-2 px-5 rounded-xl">إنشاء الحساب</button>
             </div>
           </form>
         </div>
@@ -820,6 +851,72 @@
 
       <!-- VIEW 11: SETTINGS, FIREBASE CLOUD DATABASE & BACKUP -->
       <section id="view-settings" class="view-section space-y-5">
+        <!-- ADMIN MASTER CONTROL CENTER -->
+        <div class="admin-only gold-tile rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-400/25 pb-3">
+            <div>
+              <h3 class="font-extrabold text-base text-gold-300">لوحة التحكم الشاملة للمدير (التصميم، الإعدادات، الإضافات)</h3>
+              <p class="text-xs text-slate-300 mt-0.5">أي تعديل تحفظه هنا يُعمّم تلقائياً عبر Firebase على هواتف وأجهزة جميع المحامين والموظفين.</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-200 font-bold border border-gold-400/35">للمدير فقط</span>
+          </div>
+
+          <form id="adminCustomizeForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">النمط اللوني للتطبيق (Theme)</label>
+                <select id="cfgTheme" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white">
+                  <option value="obsidian-gold">الأسود والذهبي الملكي (الافتراضي)</option>
+                  <option value="royal-navy">الكحلي القضائي والذهبي</option>
+                  <option value="emerald-gold">الأخضر الزمردي الفاخر</option>
+                  <option value="slate-dark">الرمادي الفحمي العصري</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">حجم الخط في التطبيق</label>
+                <select id="cfgFontScale" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white">
+                  <option value="normal">عادي (متوازن)</option>
+                  <option value="large">كبير (مريح للعين)</option>
+                  <option value="xlarge">كبير جداً</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">اسم قائل المقولة</label>
+                <input id="cfgQuoteAuthor" type="text" placeholder="طارق عيد" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">المقولة القانونية في الشاشة الرئيسية</label>
+                <input id="cfgQuoteText" type="text" placeholder="العدل أساس الملك .. ومهنتنا رسالة قبل أن تكون مهنة" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              </div>
+              <div>
+                <label class="block text-slate-300 font-bold mb-1">إعلان إداري عاجل (يظهر أعلى شاشة جميع المحامين)</label>
+                <input id="cfgAnnouncement" type="text" placeholder="اتركه فارغاً لإخفائه — مثال: اجتماع المكتب اليوم الساعة 5 مساءً" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 p-3 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs text-slate-200">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="cfgAnim" type="checkbox" checked class="rounded text-gold-500" /><span>التأثيرات الحركية للأيقونات</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="cfgShowAi" type="checkbox" checked class="rounded text-gold-500" /><span>إظهار المساعد الذكي</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="cfgShowAlerts" type="checkbox" checked class="rounded text-gold-500" /><span>إظهار المواعيد والتنبيهات</span></label>
+              <button type="submit" class="btn-gold mr-auto text-xs py-2 px-5 rounded-xl">حفظ وتعميم الإعدادات</button>
+            </div>
+          </form>
+
+          <!-- Custom Links / Extra Modules Manager -->
+          <div class="pt-3 border-t border-gold-400/20 space-y-3">
+            <h4 class="font-bold text-sm text-gold-200">إضافة أقسام أو روابط مخصصة للمكتب (Google Drive، جروب واتساب، محاكم...)</h4>
+            <form id="addCustomLinkForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+              <input id="clTitle" type="text" required placeholder="عنوان الزر (مثلاً: مجلد ملفات القضايا)" class="px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <input id="clDesc" type="text" placeholder="وصف مختصر" class="px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white" />
+              <input id="clUrl" type="url" required dir="ltr" placeholder="https://..." class="px-3 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/35 text-white text-left" />
+              <button type="submit" class="btn-gold py-2.5 px-4 rounded-xl">إضافة للقائمة الرئيسية</button>
+            </form>
+            <div id="adminCustomLinksList" class="space-y-2"></div>
+          </div>
+        </div>
         <div class="gold-tile rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1145,6 +1242,17 @@
         { id: 't4', type: 'expense', title: 'أمانة خبير ورسوم قيد', client: 'قضية 1286 لسنة 2026', amount: 3500, date: '2026-11-22' },
         { id: 't5', type: 'expense', title: 'دمغات محاماة وإعلانات', client: 'مصروفات المكتب', amount: 1850, date: '2026-12-02' }
       ],
+      appSettings: {
+        theme: 'obsidian-gold',
+        fontScale: 'normal',
+        animations: true,
+        quoteText: 'العدل أساس الملك .. ومهنتنا رسالة قبل أن تكون مهنة',
+        quoteAuthor: 'طارق عيد',
+        announcement: '',
+        showAi: true,
+        showAlerts: true,
+        customLinks: []
+      },
       auditLogs: [
         { time: '2026-12-07 00:30', actor: 'أ. طارق عيد', action: 'تهيئة النظام', details: 'تفعيل حساب المدير الرئيسي وتوزيع القضايا على المحامين' }
       ]
@@ -1165,6 +1273,10 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.cases) && Array.isArray(parsed.users)) {
             if (!Array.isArray(parsed.auditLogs)) parsed.auditLogs = [];
+            if (!parsed.appSettings || typeof parsed.appSettings !== 'object') {
+              parsed.appSettings = JSON.parse(JSON.stringify(DEFAULT_STATE.appSettings));
+            }
+            if (!Array.isArray(parsed.appSettings.customLinks)) parsed.appSettings.customLinks = [];
             return parsed;
           }
         }
@@ -1294,6 +1406,92 @@
       }).filter(Boolean).join('، ');
     }
 
+    
+    function applyAppCustomization() {
+      const cfg = state.appSettings || DEFAULT_STATE.appSettings;
+      document.body.classList.remove('theme-royal-navy', 'theme-emerald-gold', 'theme-slate-dark', 'font-large', 'font-xlarge', 'no-anim');
+      if (cfg.theme && cfg.theme !== 'obsidian-gold') document.body.classList.add('theme-' + cfg.theme);
+      if (cfg.fontScale === 'large') document.body.classList.add('font-large');
+      if (cfg.fontScale === 'xlarge') document.body.classList.add('font-xlarge');
+      if (cfg.animations === false) document.body.classList.add('no-anim');
+
+      const qText = document.getElementById('quoteTextEl');
+      const qAuth = document.getElementById('quoteAuthorEl');
+      if (qText && cfg.quoteText) qText.textContent = `"${cfg.quoteText}"`;
+      if (qAuth && cfg.quoteAuthor) qAuth.textContent = `— ${cfg.quoteAuthor}`;
+
+      const annBar = document.getElementById('officeAnnouncementBar');
+      const annTxt = document.getElementById('officeAnnouncementText');
+      if (annBar && annTxt) {
+        if (cfg.announcement && cfg.announcement.trim()) {
+          annTxt.textContent = cfg.announcement.trim();
+          annBar.classList.remove('hidden');
+        } else {
+          annBar.classList.add('hidden');
+        }
+      }
+
+      // Tile visibility (respects both global admin toggle AND per-user permissions)
+      const aiAllowed = (cfg.showAi !== false) && (isAdmin() || currentUser?.perms?.ai !== false);
+      const docsAllowed = isAdmin() || currentUser?.perms?.docs !== false;
+      const repAllowed = isAdmin() || currentUser?.perms?.reports !== false;
+      const editAllowed = isAdmin() || currentUser?.perms?.editCases !== false;
+
+      document.querySelectorAll('[data-view="ai"]').forEach(el => el.classList.toggle('hidden', !aiAllowed));
+      document.querySelectorAll('[data-view="templates"]').forEach(el => el.classList.toggle('hidden', !docsAllowed));
+      document.querySelectorAll('[data-view="reports"]').forEach(el => el.classList.toggle('hidden', !repAllowed));
+      document.querySelectorAll('[data-view="deadlines"]').forEach(el => el.classList.toggle('hidden', cfg.showAlerts === false));
+      const qAddBtn = document.getElementById('quickAddCaseBtn');
+      const oAddBtn = document.getElementById('openAddCaseBtn2');
+      if (qAddBtn) qAddBtn.classList.toggle('hidden', !editAllowed);
+      if (oAddBtn) oAddBtn.classList.toggle('hidden', !editAllowed);
+
+      // Sync Admin Settings form inputs
+      if (document.getElementById('cfgTheme')) {
+        document.getElementById('cfgTheme').value = cfg.theme || 'obsidian-gold';
+        document.getElementById('cfgFontScale').value = cfg.fontScale || 'normal';
+        document.getElementById('cfgQuoteText').value = cfg.quoteText || '';
+        document.getElementById('cfgQuoteAuthor').value = cfg.quoteAuthor || '';
+        document.getElementById('cfgAnnouncement').value = cfg.announcement || '';
+        document.getElementById('cfgAnim').checked = cfg.animations !== false;
+        document.getElementById('cfgShowAi').checked = cfg.showAi !== false;
+        document.getElementById('cfgShowAlerts').checked = cfg.showAlerts !== false;
+      }
+
+      // Render custom links on Dashboard & Admin list
+      const links = Array.isArray(cfg.customLinks) ? cfg.customLinks : [];
+      const dashWrap = document.getElementById('customLinksDashboard');
+      const dashGrid = document.getElementById('customLinksGrid');
+      const adminList = document.getElementById('adminCustomLinksList');
+      if (dashWrap && dashGrid) {
+        if (links.length) {
+          dashWrap.classList.remove('hidden');
+          dashGrid.innerHTML = links.map(l => `
+            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="gold-tile rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-gold-300 transition">
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-gold-300 truncate">${escapeHtml(l.title)}</div>
+                <div class="text-[11px] text-slate-400 truncate">${escapeHtml(l.desc || l.url)}</div>
+              </div>
+              <span class="text-gold-300 text-xs font-bold shrink-0">فتح ↗</span>
+            </a>
+          `).join('');
+        } else {
+          dashWrap.classList.add('hidden');
+        }
+      }
+      if (adminList) {
+        adminList.innerHTML = links.length ? links.map((l, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-gold-200">${escapeHtml(l.title)}</span>
+              <span class="text-slate-400 mr-2">${escapeHtml(l.url)}</span>
+            </div>
+            <button type="button" data-del-custom-link="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold hover:bg-rose-500/30">حذف</button>
+          </div>
+        `).join('') : '<div class="text-xs text-slate-400">لم تتم إضافة روابط مخصصة بعد.</div>';
+      }
+    }
+
     function applyRolePermissions() {
       const admin = isAdmin();
       const canFin = hasPerm('finance');
@@ -1312,6 +1510,7 @@
         document.getElementById('lawyerBannerText').textContent = `صفحة المحامي ${currentUser.name} — ${hasPerm('allCases') ? 'صلاحية عرض جميع قضايا المكتب' : 'القضايا والملفات المسندة إليك فقط'}`;
         document.getElementById('latestCasesHeading').textContent = `قضاياك (${currentUser.name})`;
       }
+      applyAppCustomization();
       populateLawyerSelects();
       refreshAllActiveViews();
     }
@@ -1516,10 +1715,18 @@
             <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور</label>
             <input id="edLwPass" type="text" value="${escapeHtml(u.password)}" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white text-left" />
           </div>
-          <div class="space-y-2 p-3 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs">
-            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermFin" type="checkbox" ${u.perms?.finance ? 'checked' : ''} /><span>السماح بالاطلاع على الحسابات والأتعاب</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermAll" type="checkbox" ${u.perms?.allCases ? 'checked' : ''} /><span>السماح برؤية قضايا وملفات زملائه</span></label>
-            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermRep" type="checkbox" ${u.perms?.reports ? 'checked' : ''} /><span>السماح بعرض التقارير</span></label>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">الدور / التخصص</label>
+            <input id="edLwSpec" type="text" value="${escapeHtml(u.specialty || '')}" class="w-full px-3 py-2 rounded-xl border border-gold-400/35 bg-obsidian-950 text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl bg-obsidian-950 border border-gold-400/25 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermEdit" type="checkbox" ${u.perms?.editCases !== false ? 'checked' : ''} /><span>إضافة وتعديل القضايا</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermDel" type="checkbox" ${u.perms?.deleteData ? 'checked' : ''} /><span>حذف القضايا والبيانات</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermAll" type="checkbox" ${u.perms?.allCases ? 'checked' : ''} /><span>رؤية قضايا المكتب بالكامل</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermFin" type="checkbox" ${u.perms?.finance ? 'checked' : ''} /><span>الحسابات والأتعاب</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermRep" type="checkbox" ${u.perms?.reports !== false ? 'checked' : ''} /><span>التقارير والإحصائيات</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermDocs" type="checkbox" ${u.perms?.docs !== false ? 'checked' : ''} /><span>المستندات والنماذج</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="edPermAi" type="checkbox" ${u.perms?.ai !== false ? 'checked' : ''} /><span>المساعد الذكي</span></label>
           </div>
           <button id="saveEditLawyerBtn" type="button" class="btn-gold w-full py-2.5 rounded-xl text-xs">حفظ التعديلات</button>
         </div>
@@ -1527,10 +1734,15 @@
       document.getElementById('editLawyerModal').classList.remove('hidden');
       document.getElementById('saveEditLawyerBtn').addEventListener('click', () => {
         u.password = document.getElementById('edLwPass').value.trim() || u.password;
+        u.specialty = document.getElementById('edLwSpec').value.trim() || u.specialty;
         u.perms = {
-          finance: document.getElementById('edPermFin').checked,
+          editCases: document.getElementById('edPermEdit').checked,
+          deleteData: document.getElementById('edPermDel').checked,
           allCases: document.getElementById('edPermAll').checked,
-          reports: document.getElementById('edPermRep').checked
+          finance: document.getElementById('edPermFin').checked,
+          reports: document.getElementById('edPermRep').checked,
+          docs: document.getElementById('edPermDocs').checked,
+          ai: document.getElementById('edPermAi').checked
         };
         addAuditLog('تعديل صلاحيات', `تحديث صلاحيات وكلمة مرور ${u.name}`);
         saveState();
@@ -2059,9 +2271,13 @@
           role: 'lawyer',
           active: true,
           perms: {
-            finance: document.getElementById('permFinance').checked,
+            editCases: document.getElementById('permEditCases').checked,
+            deleteData: document.getElementById('permDeleteData').checked,
             allCases: document.getElementById('permAllCases').checked,
-            reports: document.getElementById('permReports').checked
+            finance: document.getElementById('permFinance').checked,
+            reports: document.getElementById('permReports').checked,
+            docs: document.getElementById('permDocs').checked,
+            ai: document.getElementById('permAi').checked
           }
         });
         addAuditLog('إضافة محامٍ', `إنشاء حساب للمحامي ${newName} (${username})`);
@@ -2078,7 +2294,73 @@
           const parsed = JSON.parse(raw);
           if (!parsed.apiKey || !parsed.projectId) throw new Error('invalid');
           localStorage.setItem(FIREBASE_CFG_KEY, raw);
-          initFirebaseFromStorage();
+    
+      const presetSel = document.getElementById('lwRolePreset');
+      if (presetSel) {
+        presetSel.addEventListener('change', () => {
+          const v = presetSel.value;
+          document.getElementById('permEditCases').checked = (v === 'lawyer');
+          document.getElementById('permDeleteData').checked = false;
+          document.getElementById('permAllCases').checked = (v === 'staff');
+          document.getElementById('permFinance').checked = (v === 'accountant');
+          document.getElementById('permReports').checked = (v !== 'staff');
+          document.getElementById('permDocs').checked = (v !== 'accountant');
+          document.getElementById('permAi').checked = (v === 'lawyer');
+        });
+      }
+
+      const custForm = document.getElementById('adminCustomizeForm');
+      if (custForm) {
+        custForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!state.appSettings) state.appSettings = JSON.parse(JSON.stringify(DEFAULT_STATE.appSettings));
+          state.appSettings.theme = document.getElementById('cfgTheme').value;
+          state.appSettings.fontScale = document.getElementById('cfgFontScale').value;
+          state.appSettings.quoteText = document.getElementById('cfgQuoteText').value.trim() || 'العدل أساس الملك .. ومهنتنا رسالة قبل أن تكون مهنة';
+          state.appSettings.quoteAuthor = document.getElementById('cfgQuoteAuthor').value.trim() || 'طارق عيد';
+          state.appSettings.announcement = document.getElementById('cfgAnnouncement').value.trim();
+          state.appSettings.animations = document.getElementById('cfgAnim').checked;
+          state.appSettings.showAi = document.getElementById('cfgShowAi').checked;
+          state.appSettings.showAlerts = document.getElementById('cfgShowAlerts').checked;
+          addAuditLog('تخصيص التطبيق', 'تحديث إعدادات التصميم والهوية والإعلان الإداري');
+          saveState();
+          applyAppCustomization();
+          showToast('تم حفظ الإعدادات وتعميمها على جميع الأجهزة');
+        });
+      }
+
+      const clForm = document.getElementById('addCustomLinkForm');
+      if (clForm) {
+        clForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!state.appSettings) state.appSettings = JSON.parse(JSON.stringify(DEFAULT_STATE.appSettings));
+          if (!Array.isArray(state.appSettings.customLinks)) state.appSettings.customLinks = [];
+          const title = document.getElementById('clTitle').value.trim();
+          const desc = document.getElementById('clDesc').value.trim();
+          const url = document.getElementById('clUrl').value.trim();
+          state.appSettings.customLinks.push({ title, desc, url });
+          addAuditLog('إضافة رابط مخصص', `إضافة "${title}" للوحة الرئيسية`);
+          saveState();
+          e.target.reset();
+          applyAppCustomization();
+          showToast('تمت إضافة القسم المخصص وتعميمه للجميع');
+        });
+      }
+
+      document.body.addEventListener('click', (e) => {
+        const delLinkBtn = e.target.closest('[data-del-custom-link]');
+        if (delLinkBtn && isAdmin()) {
+          const idx = Number(delLinkBtn.dataset.delCustomLink);
+          if (state.appSettings && Array.isArray(state.appSettings.customLinks)) {
+            state.appSettings.customLinks.splice(idx, 1);
+            saveState();
+            applyAppCustomization();
+            showToast('تم حذف الرابط المخصص');
+          }
+        }
+      });
+
+      initFirebaseFromStorage();
           addAuditLog('ربط قاعدة بيانات', `تفعيل المزامنة السحابية مع مشروع ${parsed.projectId}`);
           saveState();
           showToast('تم تفعيل الربط والمزامنة السحابية مع Firebase');
